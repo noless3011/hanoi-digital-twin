@@ -4,7 +4,7 @@ Average speed of a vehicle = distance it travelled (along its smoothed track) / 
 stops included. Tracks are smoothed and broken tracks stitched first (tracks.py); tracks shorter than
 --min-duration seconds are left out, since a fragment that short gives a noisy average.
 
-    .venv\\Scripts\\python.exe -m twin.measure.speeds --video runs\\buoi-hht\\*.trajectories.json --out runs\\twin\\average-speed.png
+    .venv\\Scripts\\python.exe -m twin.measure.speeds --video runs\\buoi-hht\\*.trajectories.json --out media\\figures\\average-speed.png
 """
 from __future__ import annotations
 

@@ -1,0 +1,739 @@
+{
+ "chosen": {
+  "fit": "fit-s2",
+  "clone": "clone-s1",
+  "rule": "lowest objective on the val clips, seeds 31-33"
+ },
+ "noise_floor_score": 0.0323074074074074,
+ "models": {
+  "train": {
+   "idm": {
+    "score": 0.3095,
+    "objective": 0.4851,
+    "crash_share": 0.2769,
+    "waiting_share": 0.0371,
+    "exited_share": 0.6831,
+    "parts": {
+     "crossings": 0.4813,
+     "headways": 0.7139,
+     "motion": 0.3298,
+     "occupancy_map": 0.1833,
+     "occupancy_time": 0.2855,
+     "spacing": 0.151
+    }
+   },
+   "choice-default": {
+    "score": 0.2101,
+    "objective": 0.2555,
+    "crash_share": 0.0308,
+    "waiting_share": 0.0299,
+    "exited_share": 0.9285,
+    "parts": {
+     "crossings": 0.207,
+     "headways": 0.296,
+     "motion": 0.2634,
+     "occupancy_map": 0.1513,
+     "occupancy_time": 0.2477,
+     "spacing": 0.1368
+    }
+   },
+   "fit-s1": {
+    "score": 0.1614,
+    "objective": 0.2005,
+    "crash_share": 0.0496,
+    "waiting_share": 0.0142,
+    "exited_share": 0.9468,
+    "parts": {
+     "crossings": 0.1948,
+     "headways": 0.2638,
+     "motion": 0.2313,
+     "occupancy_map": 0.0915,
+     "occupancy_time": 0.1872,
+     "spacing": 0.0679
+    }
+   },
+   "fit-s2": {
+    "score": 0.161,
+    "objective": 0.1997,
+    "crash_share": 0.0469,
+    "waiting_share": 0.0153,
+    "exited_share": 0.9495,
+    "parts": {
+     "crossings": 0.1924,
+     "headways": 0.2564,
+     "motion": 0.2294,
+     "occupancy_map": 0.0931,
+     "occupancy_time": 0.1893,
+     "spacing": 0.0688
+    }
+   },
+   "fit-s3": {
+    "score": 0.1605,
+    "objective": 0.198,
+    "crash_share": 0.0425,
+    "waiting_share": 0.0162,
+    "exited_share": 0.9533,
+    "parts": {
+     "crossings": 0.1901,
+     "headways": 0.2546,
+     "motion": 0.2283,
+     "occupancy_map": 0.0939,
+     "occupancy_time": 0.1895,
+     "spacing": 0.0686
+    }
+   },
+   "fit-nopenalty": {
+    "score": 0.1587,
+    "objective": 0.1999,
+    "crash_share": 0.0524,
+    "waiting_share": 0.015,
+    "exited_share": 0.9444,
+    "parts": {
+     "crossings": 0.1862,
+     "headways": 0.2542,
+     "motion": 0.229,
+     "occupancy_map": 0.0916,
+     "occupancy_time": 0.1869,
+     "spacing": 0.0658
+    }
+   },
+   "clone-s1-round0": {
+    "score": 0.274,
+    "objective": 0.5847,
+    "crash_share": 0.6058,
+    "waiting_share": 0.0078,
+    "exited_share": 0.3861,
+    "parts": {
+     "crossings": 0.5076,
+     "headways": 0.7744,
+     "motion": 0.2934,
+     "occupancy_map": 0.1211,
+     "occupancy_time": 0.2212,
+     "spacing": 0.0934
+    }
+   },
+   "clone-s1": {
+    "score": 0.1719,
+    "objective": 0.2511,
+    "crash_share": 0.1315,
+    "waiting_share": 0.0135,
+    "exited_share": 0.8641,
+    "parts": {
+     "crossings": 0.2378,
+     "headways": 0.3454,
+     "motion": 0.2239,
+     "occupancy_map": 0.0922,
+     "occupancy_time": 0.1833,
+     "spacing": 0.0684
+    }
+   },
+   "clone-s2": {
+    "score": 0.1749,
+    "objective": 0.2672,
+    "crash_share": 0.1558,
+    "waiting_share": 0.0144,
+    "exited_share": 0.8402,
+    "parts": {
+     "crossings": 0.2497,
+     "headways": 0.3435,
+     "motion": 0.2247,
+     "occupancy_map": 0.0954,
+     "occupancy_time": 0.1897,
+     "spacing": 0.0681
+    }
+   },
+   "clone-s3": {
+    "score": 0.1678,
+    "objective": 0.2524,
+    "crash_share": 0.1377,
+    "waiting_share": 0.0157,
+    "exited_share": 0.8594,
+    "parts": {
+     "crossings": 0.2219,
+     "headways": 0.3104,
+     "motion": 0.2229,
+     "occupancy_map": 0.0946,
+     "occupancy_time": 0.1855,
+     "spacing": 0.0697
+    }
+   },
+   "hand": {
+    "score": 0.1792,
+    "objective": 0.2167,
+    "crash_share": 0.0445,
+    "waiting_share": 0.0153,
+    "exited_share": 0.9455,
+    "parts": {
+     "crossings": 0.1992,
+     "headways": 0.2707,
+     "motion": 0.2413,
+     "occupancy_map": 0.1179,
+     "occupancy_time": 0.2105,
+     "spacing": 0.0915
+    }
+   }
+  },
+  "val": {
+   "idm": {
+    "score": 0.3568,
+    "objective": 0.5783,
+    "crash_share": 0.2933,
+    "waiting_share": 0.0749,
+    "exited_share": 0.6223,
+    "parts": {
+     "crossings": 0.6007,
+     "headways": 0.8704,
+     "motion": 0.3487,
+     "occupancy_map": 0.2158,
+     "occupancy_time": 0.2967,
+     "spacing": 0.1873
+    }
+   },
+   "choice-default": {
+    "score": 0.1834,
+    "objective": 0.2238,
+    "crash_share": 0.0305,
+    "waiting_share": 0.0251,
+    "exited_share": 0.9388,
+    "parts": {
+     "crossings": 0.2037,
+     "headways": 0.2868,
+     "motion": 0.2428,
+     "occupancy_map": 0.1106,
+     "occupancy_time": 0.2115,
+     "spacing": 0.1069
+    }
+   },
+   "fit-s1": {
+    "score": 0.1536,
+    "objective": 0.1999,
+    "crash_share": 0.0614,
+    "waiting_share": 0.0156,
+    "exited_share": 0.9349,
+    "parts": {
+     "crossings": 0.1971,
+     "headways": 0.2558,
+     "motion": 0.2122,
+     "occupancy_map": 0.0801,
+     "occupancy_time": 0.1744,
+     "spacing": 0.0751
+    }
+   },
+   "fit-s2": {
+    "score": 0.1534,
+    "objective": 0.1935,
+    "crash_share": 0.0517,
+    "waiting_share": 0.0142,
+    "exited_share": 0.9449,
+    "parts": {
+     "crossings": 0.1894,
+     "headways": 0.2458,
+     "motion": 0.214,
+     "occupancy_map": 0.0817,
+     "occupancy_time": 0.1783,
+     "spacing": 0.0753
+    }
+   },
+   "fit-s3": {
+    "score": 0.1552,
+    "objective": 0.1956,
+    "crash_share": 0.0485,
+    "waiting_share": 0.0162,
+    "exited_share": 0.9491,
+    "parts": {
+     "crossings": 0.1985,
+     "headways": 0.2565,
+     "motion": 0.2145,
+     "occupancy_map": 0.0807,
+     "occupancy_time": 0.178,
+     "spacing": 0.075
+    }
+   },
+   "fit-nopenalty": {
+    "score": 0.1527,
+    "objective": 0.1982,
+    "crash_share": 0.0607,
+    "waiting_share": 0.0151,
+    "exited_share": 0.9328,
+    "parts": {
+     "crossings": 0.1985,
+     "headways": 0.2546,
+     "motion": 0.212,
+     "occupancy_map": 0.0793,
+     "occupancy_time": 0.1731,
+     "spacing": 0.0724
+    }
+   },
+   "clone-s1-round0": {
+    "score": 0.2557,
+    "objective": 0.5738,
+    "crash_share": 0.6195,
+    "waiting_share": 0.0084,
+    "exited_share": 0.3715,
+    "parts": {
+     "crossings": 0.4873,
+     "headways": 0.7544,
+     "motion": 0.2739,
+     "occupancy_map": 0.106,
+     "occupancy_time": 0.1968,
+     "spacing": 0.0808
+    }
+   },
+   "clone-s1": {
+    "score": 0.1704,
+    "objective": 0.2565,
+    "crash_share": 0.147,
+    "waiting_share": 0.0127,
+    "exited_share": 0.8472,
+    "parts": {
+     "crossings": 0.2661,
+     "headways": 0.3598,
+     "motion": 0.214,
+     "occupancy_map": 0.0828,
+     "occupancy_time": 0.1729,
+     "spacing": 0.0691
+    }
+   },
+   "clone-s2": {
+    "score": 0.1697,
+    "objective": 0.2612,
+    "crash_share": 0.1645,
+    "waiting_share": 0.0092,
+    "exited_share": 0.828,
+    "parts": {
+     "crossings": 0.2449,
+     "headways": 0.3236,
+     "motion": 0.2323,
+     "occupancy_map": 0.0849,
+     "occupancy_time": 0.1754,
+     "spacing": 0.0716
+    }
+   },
+   "clone-s3": {
+    "score": 0.1714,
+    "objective": 0.2644,
+    "crash_share": 0.1634,
+    "waiting_share": 0.0113,
+    "exited_share": 0.8313,
+    "parts": {
+     "crossings": 0.2559,
+     "headways": 0.3444,
+     "motion": 0.2222,
+     "occupancy_map": 0.087,
+     "occupancy_time": 0.1731,
+     "spacing": 0.0744
+    }
+   },
+   "hand": {
+    "score": 0.1646,
+    "objective": 0.2056,
+    "crash_share": 0.0463,
+    "waiting_share": 0.0178,
+    "exited_share": 0.9455,
+    "parts": {
+     "crossings": 0.2003,
+     "headways": 0.2681,
+     "motion": 0.2218,
+     "occupancy_map": 0.0918,
+     "occupancy_time": 0.1891,
+     "spacing": 0.0863
+    }
+   }
+  },
+  "test": {
+   "idm": {
+    "score": 0.3864,
+    "objective": 0.6149,
+    "crash_share": 0.2892,
+    "waiting_share": 0.0839,
+    "exited_share": 0.6308,
+    "parts": {
+     "crossings": 0.5865,
+     "headways": 0.8914,
+     "motion": 0.3657,
+     "occupancy_map": 0.2551,
+     "occupancy_time": 0.3154,
+     "spacing": 0.2571
+    }
+   },
+   "choice-default": {
+    "score": 0.2106,
+    "objective": 0.2771,
+    "crash_share": 0.0391,
+    "waiting_share": 0.047,
+    "exited_share": 0.9161,
+    "parts": {
+     "crossings": 0.2262,
+     "headways": 0.344,
+     "motion": 0.2367,
+     "occupancy_map": 0.1538,
+     "occupancy_time": 0.222,
+     "spacing": 0.1555
+    }
+   },
+   "fit-s1": {
+    "score": 0.1494,
+    "objective": 0.2035,
+    "crash_share": 0.0684,
+    "waiting_share": 0.0199,
+    "exited_share": 0.9265,
+    "parts": {
+     "crossings": 0.1907,
+     "headways": 0.2622,
+     "motion": 0.1916,
+     "occupancy_map": 0.0951,
+     "occupancy_time": 0.1584,
+     "spacing": 0.0757
+    }
+   },
+   "fit-s2": {
+    "score": 0.1571,
+    "objective": 0.2091,
+    "crash_share": 0.0642,
+    "waiting_share": 0.0199,
+    "exited_share": 0.9265,
+    "parts": {
+     "crossings": 0.1876,
+     "headways": 0.2524,
+     "motion": 0.1966,
+     "occupancy_map": 0.1062,
+     "occupancy_time": 0.1728,
+     "spacing": 0.0897
+    }
+   },
+   "fit-s3": {
+    "score": 0.1659,
+    "objective": 0.2204,
+    "crash_share": 0.0563,
+    "waiting_share": 0.0264,
+    "exited_share": 0.9293,
+    "parts": {
+     "crossings": 0.2039,
+     "headways": 0.2848,
+     "motion": 0.2023,
+     "occupancy_map": 0.1097,
+     "occupancy_time": 0.1778,
+     "spacing": 0.0953
+    }
+   },
+   "fit-nopenalty": {
+    "score": 0.1506,
+    "objective": 0.2055,
+    "crash_share": 0.0678,
+    "waiting_share": 0.0209,
+    "exited_share": 0.9235,
+    "parts": {
+     "crossings": 0.1903,
+     "headways": 0.2545,
+     "motion": 0.1911,
+     "occupancy_map": 0.0959,
+     "occupancy_time": 0.1629,
+     "spacing": 0.081
+    }
+   },
+   "clone-s1-round0": {
+    "score": 0.26,
+    "objective": 0.6016,
+    "crash_share": 0.6597,
+    "waiting_share": 0.0117,
+    "exited_share": 0.335,
+    "parts": {
+     "crossings": 0.459,
+     "headways": 0.7519,
+     "motion": 0.2693,
+     "occupancy_map": 0.1363,
+     "occupancy_time": 0.1871,
+     "spacing": 0.1021
+    }
+   },
+   "clone-s1": {
+    "score": 0.1712,
+    "objective": 0.2838,
+    "crash_share": 0.1872,
+    "waiting_share": 0.019,
+    "exited_share": 0.8071,
+    "parts": {
+     "crossings": 0.2534,
+     "headways": 0.3443,
+     "motion": 0.2031,
+     "occupancy_map": 0.1046,
+     "occupancy_time": 0.1581,
+     "spacing": 0.0915
+    }
+   },
+   "clone-s2": {
+    "score": 0.1672,
+    "objective": 0.2847,
+    "crash_share": 0.1994,
+    "waiting_share": 0.0178,
+    "exited_share": 0.7948,
+    "parts": {
+     "crossings": 0.2375,
+     "headways": 0.3364,
+     "motion": 0.2005,
+     "occupancy_map": 0.1056,
+     "occupancy_time": 0.1577,
+     "spacing": 0.0852
+    }
+   },
+   "clone-s3": {
+    "score": 0.1682,
+    "objective": 0.279,
+    "crash_share": 0.1848,
+    "waiting_share": 0.0183,
+    "exited_share": 0.8123,
+    "parts": {
+     "crossings": 0.2475,
+     "headways": 0.3378,
+     "motion": 0.1997,
+     "occupancy_map": 0.1059,
+     "occupancy_time": 0.1563,
+     "spacing": 0.0867
+    }
+   },
+   "hand": {
+    "score": 0.196,
+    "objective": 0.2569,
+    "crash_share": 0.0496,
+    "waiting_share": 0.0361,
+    "exited_share": 0.9272,
+    "parts": {
+     "crossings": 0.2286,
+     "headways": 0.3292,
+     "motion": 0.2224,
+     "occupancy_map": 0.1394,
+     "occupancy_time": 0.2054,
+     "spacing": 0.134
+    }
+   }
+  }
+ },
+ "paired_test": {
+  "fit-s2 - hand score": {
+   "mean": -0.038962962962962956,
+   "ci95": [
+    -0.06906083333333332,
+    -0.009592222222222236
+   ],
+   "better_clips": 7,
+   "n": 9
+  },
+  "fit-s2 - hand objective": {
+   "mean": -0.047876463378396565,
+   "ci95": [
+    -0.08793363092355495,
+    -0.008935519370639983
+   ],
+   "better_clips": 5,
+   "n": 9
+  },
+  "fit-s2 - choice-default score": {
+   "mean": -0.053525925925925935,
+   "ci95": [
+    -0.10804444444444446,
+    -0.008839629629629656
+   ],
+   "better_clips": 7,
+   "n": 9
+  },
+  "fit-s2 - choice-default objective": {
+   "mean": -0.06803155932474947,
+   "ci95": [
+    -0.14110651754475836,
+    -0.008709310898350784
+   ],
+   "better_clips": 6,
+   "n": 9
+  },
+  "choice-default - hand score": {
+   "mean": 0.014562962962962972,
+   "ci95": [
+    -0.0295925925925926,
+    0.059382777777777784
+   ],
+   "better_clips": 2,
+   "n": 9
+  },
+  "choice-default - hand objective": {
+   "mean": 0.020155095946352907,
+   "ci95": [
+    -0.041791763379232676,
+    0.08036274975006577
+   ],
+   "better_clips": 3,
+   "n": 9
+  },
+  "clone-s1 - hand score": {
+   "mean": -0.024829629629629625,
+   "ci95": [
+    -0.0617261111111111,
+    0.007429999999999978
+   ],
+   "better_clips": 4,
+   "n": 9
+  },
+  "clone-s1 - hand objective": {
+   "mean": 0.026811732565001883,
+   "ci95": [
+    -0.013081449623908035,
+    0.0639137236361637
+   ],
+   "better_clips": 3,
+   "n": 9
+  },
+  "clone-s1 - fit-s2 score": {
+   "mean": 0.014133333333333338,
+   "ci95": [
+    0.00036620370370370675,
+    0.025118518518518516
+   ],
+   "better_clips": 1,
+   "n": 9
+  },
+  "clone-s1 - fit-s2 objective": {
+   "mean": 0.07468819594339844,
+   "ci95": [
+    0.0634519327136467,
+    0.08722597355682885
+   ],
+   "better_clips": 0,
+   "n": 9
+  },
+  "hand - idm score": {
+   "mean": -0.19040370370370374,
+   "ci95": [
+    -0.21881546296296298,
+    -0.15901472222222224
+   ],
+   "better_clips": 9,
+   "n": 9
+  },
+  "hand - idm objective": {
+   "mean": -0.3579984322035296,
+   "ci95": [
+    -0.39437299231595774,
+    -0.31711453421855684
+   ],
+   "better_clips": 9,
+   "n": 9
+  },
+  "fit-s2 - idm score": {
+   "mean": -0.2293666666666667,
+   "ci95": [
+    -0.25106712962962974,
+    -0.20675546296296296
+   ],
+   "better_clips": 9,
+   "n": 9
+  },
+  "fit-s2 - idm objective": {
+   "mean": -0.40587489558192624,
+   "ci95": [
+    -0.4215116647463014,
+    -0.39155292426011096
+   ],
+   "better_clips": 9,
+   "n": 9
+  }
+ },
+ "spread Hiệu chỉnh": {
+  "score": [
+   0.15746666666666667,
+   0.008256108849411642
+  ],
+  "objective": [
+   0.211,
+   0.00860871651293038
+  ],
+  "crash_share": [
+   0.06296666666666667,
+   0.006143560314128389
+  ]
+ },
+ "spread Mạng nơ-ron": {
+  "score": [
+   0.16886666666666664,
+   0.0020816659994661348
+  ],
+  "objective": [
+   0.28250000000000003,
+   0.0030643106892089002
+  ],
+  "crash_share": [
+   0.19046666666666667,
+   0.007829005896876903
+  ]
+ },
+ "parameter_spread_unit": {
+  "v0": 0.08383367011468501,
+  "v0_seen": 0.0881244358000165,
+  "a": 0.4242744124847221,
+  "b": 0.10874069580681012,
+  "T": 0.5857009800658924,
+  "s0": 0.2976054816979211,
+  "clat": 0.15318961421476962,
+  "w_pos": 0.05195952918311533,
+  "tau": 0.182,
+  "w_risk": 0.23224337939332984
+ },
+ "dagger": {
+  "distance_m": [
+   [
+    3.0,
+    2.68,
+    3.24,
+    2.56,
+    2.47,
+    2.45,
+    2.49
+   ],
+   [
+    2.53,
+    3.3,
+    2.72,
+    2.79,
+    2.42,
+    2.48,
+    2.43
+   ],
+   [
+    2.74,
+    2.57,
+    2.55,
+    2.83,
+    2.63,
+    2.44,
+    2.48
+   ]
+  ],
+  "failure_percent": [
+   [
+    55.9,
+    44.0,
+    21.9,
+    20.2,
+    18.3,
+    12.0,
+    12.3
+   ],
+   [
+    59.0,
+    44.5,
+    22.6,
+    16.8,
+    16.2,
+    12.9,
+    13.9
+   ],
+   [
+    59.0,
+    31.3,
+    23.9,
+    19.5,
+    14.2,
+    14.2,
+    13.3
+   ]
+  ]
+ }
+}

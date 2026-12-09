@@ -1,0 +1,435 @@
+{
+ "clips": [
+  "ngoclam-20261117-seg-0025-145835",
+  "ngoclam-20261117-seg-0026-150135",
+  "ngoclam-20261117-seg-0027-150435",
+  "ngoclam-20261117-seg-0028-150735",
+  "ngoclam-20261117-seg-0029-151035",
+  "ngoclam-20261117-seg-0030-151335",
+  "ngoclam-20261117-seg-0031-151635",
+  "ngoclam-20261117-seg-0032-151935"
+ ],
+ "seeds": [
+  31,
+  32,
+  33
+ ],
+ "configs": {
+  "hand": {
+   "driver": [
+    "--params",
+    "D:\\ProgrammingProjects\\AI\\digital-twin\\docs\\thesis-prep\\results\\hand.params.json"
+   ],
+   "objective": 0.2056,
+   "score": 0.1646,
+   "parts": {
+    "crossings": 0.2003,
+    "headways": 0.2681,
+    "motion": 0.2218,
+    "occupancy_map": 0.0918,
+    "occupancy_time": 0.1891,
+    "spacing": 0.0863
+   },
+   "crash_share": 0.0463,
+   "waiting_share": 0.0178,
+   "exited_share": 0.9455,
+   "per_clip": {
+    "ngoclam-20261117-seg-0025-145835": 0.1859,
+    "ngoclam-20261117-seg-0026-150135": 0.1375,
+    "ngoclam-20261117-seg-0027-150435": 0.1257,
+    "ngoclam-20261117-seg-0028-150735": 0.1998,
+    "ngoclam-20261117-seg-0029-151035": 0.1636,
+    "ngoclam-20261117-seg-0030-151335": 0.1469,
+    "ngoclam-20261117-seg-0031-151635": 0.176,
+    "ngoclam-20261117-seg-0032-151935": 0.1817
+   },
+   "rows": [
+    {
+     "clip": "ngoclam-20261117-seg-0025-145835",
+     "seed": 31,
+     "total": 0.1619,
+     "parts": {
+      "occupancy_map": 0.085,
+      "occupancy_time": 0.1499,
+      "motion": 0.213,
+      "crossings": 0.2348,
+      "headways": 0.3293,
+      "spacing": 0.0797
+     },
+     "crash_share": 0.07419354838709677,
+     "waiting_share": 0.022082018927444796,
+     "exited_share": 0.9225806451612903
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0025-145835",
+     "seed": 32,
+     "total": 0.1904,
+     "parts": {
+      "occupancy_map": 0.0898,
+      "occupancy_time": 0.1654,
+      "motion": 0.233,
+      "crossings": 0.2918,
+      "headways": 0.4286,
+      "spacing": 0.1038
+     },
+     "crash_share": 0.07516339869281045,
+     "waiting_share": 0.03470031545741325,
+     "exited_share": 0.9215686274509803
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0025-145835",
+     "seed": 33,
+     "total": 0.2055,
+     "parts": {
+      "occupancy_map": 0.1022,
+      "occupancy_time": 0.1821,
+      "motion": 0.2479,
+      "crossings": 0.297,
+      "headways": 0.4345,
+      "spacing": 0.1296
+     },
+     "crash_share": 0.07236842105263158,
+     "waiting_share": 0.04100946372239748,
+     "exited_share": 0.9243421052631579
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0026-150135",
+     "seed": 31,
+     "total": 0.1364,
+     "parts": {
+      "occupancy_map": 0.0764,
+      "occupancy_time": 0.1259,
+      "motion": 0.1645,
+      "crossings": 0.2465,
+      "headways": 0.2861,
+      "spacing": 0.0491
+     },
+     "crash_share": 0.058823529411764705,
+     "waiting_share": 0.017006802721088437,
+     "exited_share": 0.9377162629757786
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0026-150135",
+     "seed": 32,
+     "total": 0.1404,
+     "parts": {
+      "occupancy_map": 0.0776,
+      "occupancy_time": 0.1282,
+      "motion": 0.1667,
+      "crossings": 0.2616,
+      "headways": 0.3096,
+      "spacing": 0.0438
+     },
+     "crash_share": 0.04498269896193772,
+     "waiting_share": 0.017006802721088437,
+     "exited_share": 0.9550173010380623
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0026-150135",
+     "seed": 33,
+     "total": 0.1356,
+     "parts": {
+      "occupancy_map": 0.0764,
+      "occupancy_time": 0.1267,
+      "motion": 0.1622,
+      "crossings": 0.2465,
+      "headways": 0.2878,
+      "spacing": 0.0456
+     },
+     "crash_share": 0.06551724137931035,
+     "waiting_share": 0.013605442176870748,
+     "exited_share": 0.9344827586206896
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0027-150435",
+     "seed": 31,
+     "total": 0.1262,
+     "parts": {
+      "occupancy_map": 0.0577,
+      "occupancy_time": 0.1086,
+      "motion": 0.1762,
+      "crossings": 0.1905,
+      "headways": 0.2749,
+      "spacing": 0.0558
+     },
+     "crash_share": 0.03409090909090909,
+     "waiting_share": 0.011235955056179775,
+     "exited_share": 0.9621212121212122
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0027-150435",
+     "seed": 32,
+     "total": 0.126,
+     "parts": {
+      "occupancy_map": 0.058,
+      "occupancy_time": 0.1095,
+      "motion": 0.1755,
+      "crossings": 0.1842,
+      "headways": 0.282,
+      "spacing": 0.054
+     },
+     "crash_share": 0.04182509505703422,
+     "waiting_share": 0.0149812734082397,
+     "exited_share": 0.9543726235741445
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0027-150435",
+     "seed": 33,
+     "total": 0.125,
+     "parts": {
+      "occupancy_map": 0.0559,
+      "occupancy_time": 0.1105,
+      "motion": 0.176,
+      "crossings": 0.1844,
+      "headways": 0.2746,
+      "spacing": 0.0532
+     },
+     "crash_share": 0.03409090909090909,
+     "waiting_share": 0.011235955056179775,
+     "exited_share": 0.9621212121212122
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0028-150735",
+     "seed": 31,
+     "total": 0.2292,
+     "parts": {
+      "occupancy_map": 0.1652,
+      "occupancy_time": 0.2611,
+      "motion": 0.3086,
+      "crossings": 0.2022,
+      "headways": 0.3009,
+      "spacing": 0.1595
+     },
+     "crash_share": 0.06535947712418301,
+     "waiting_share": 0.03773584905660377,
+     "exited_share": 0.8888888888888888
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0028-150735",
+     "seed": 32,
+     "total": 0.1561,
+     "parts": {
+      "occupancy_map": 0.0805,
+      "occupancy_time": 0.1695,
+      "motion": 0.2438,
+      "crossings": 0.1808,
+      "headways": 0.1968,
+      "spacing": 0.0978
+     },
+     "crash_share": 0.04472843450479233,
+     "waiting_share": 0.015723270440251572,
+     "exited_share": 0.952076677316294
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0028-150735",
+     "seed": 33,
+     "total": 0.2141,
+     "parts": {
+      "occupancy_map": 0.1443,
+      "occupancy_time": 0.2235,
+      "motion": 0.2868,
+      "crossings": 0.1996,
+      "headways": 0.3314,
+      "spacing": 0.1506
+     },
+     "crash_share": 0.02622950819672131,
+     "waiting_share": 0.040880503144654086,
+     "exited_share": 0.940983606557377
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0029-151035",
+     "seed": 31,
+     "total": 0.1641,
+     "parts": {
+      "occupancy_map": 0.1129,
+      "occupancy_time": 0.1954,
+      "motion": 0.2599,
+      "crossings": 0.1649,
+      "headways": 0.206,
+      "spacing": 0.0668
+     },
+     "crash_share": 0.021806853582554516,
+     "waiting_share": 0.006191950464396285,
+     "exited_share": 0.9750778816199377
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0029-151035",
+     "seed": 32,
+     "total": 0.1637,
+     "parts": {
+      "occupancy_map": 0.1124,
+      "occupancy_time": 0.1919,
+      "motion": 0.2566,
+      "crossings": 0.1723,
+      "headways": 0.2061,
+      "spacing": 0.0685
+     },
+     "crash_share": 0.01567398119122257,
+     "waiting_share": 0.01238390092879257,
+     "exited_share": 0.9811912225705329
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0029-151035",
+     "seed": 33,
+     "total": 0.1631,
+     "parts": {
+      "occupancy_map": 0.1121,
+      "occupancy_time": 0.1927,
+      "motion": 0.262,
+      "crossings": 0.1581,
+      "headways": 0.2045,
+      "spacing": 0.0674
+     },
+     "crash_share": 0.0125,
+     "waiting_share": 0.009287925696594427,
+     "exited_share": 0.984375
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0030-151335",
+     "seed": 31,
+     "total": 0.1465,
+     "parts": {
+      "occupancy_map": 0.0642,
+      "occupancy_time": 0.1923,
+      "motion": 0.1793,
+      "crossings": 0.2059,
+      "headways": 0.2716,
+      "spacing": 0.0582
+     },
+     "crash_share": 0.0547112462006079,
+     "waiting_share": 0.026627218934911243,
+     "exited_share": 0.9422492401215805
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0030-151335",
+     "seed": 32,
+     "total": 0.1488,
+     "parts": {
+      "occupancy_map": 0.0616,
+      "occupancy_time": 0.1965,
+      "motion": 0.1818,
+      "crossings": 0.2064,
+      "headways": 0.2876,
+      "spacing": 0.057
+     },
+     "crash_share": 0.05167173252279635,
+     "waiting_share": 0.026627218934911243,
+     "exited_share": 0.9452887537993921
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0030-151335",
+     "seed": 33,
+     "total": 0.1453,
+     "parts": {
+      "occupancy_map": 0.0635,
+      "occupancy_time": 0.1955,
+      "motion": 0.1803,
+      "crossings": 0.2024,
+      "headways": 0.2696,
+      "spacing": 0.051
+     },
+     "crash_share": 0.04504504504504504,
+     "waiting_share": 0.014792899408284023,
+     "exited_share": 0.9519519519519519
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0031-151635",
+     "seed": 31,
+     "total": 0.1747,
+     "parts": {
+      "occupancy_map": 0.0994,
+      "occupancy_time": 0.2475,
+      "motion": 0.26,
+      "crossings": 0.1546,
+      "headways": 0.2178,
+      "spacing": 0.0804
+     },
+     "crash_share": 0.04672897196261682,
+     "waiting_share": 0.009259259259259259,
+     "exited_share": 0.9345794392523364
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0031-151635",
+     "seed": 32,
+     "total": 0.1738,
+     "parts": {
+      "occupancy_map": 0.0951,
+      "occupancy_time": 0.2433,
+      "motion": 0.2574,
+      "crossings": 0.1597,
+      "headways": 0.2229,
+      "spacing": 0.0819
+     },
+     "crash_share": 0.040372670807453416,
+     "waiting_share": 0.006172839506172839,
+     "exited_share": 0.9409937888198758
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0031-151635",
+     "seed": 33,
+     "total": 0.1796,
+     "parts": {
+      "occupancy_map": 0.0996,
+      "occupancy_time": 0.2524,
+      "motion": 0.2639,
+      "crossings": 0.1628,
+      "headways": 0.2276,
+      "spacing": 0.0869
+     },
+     "crash_share": 0.0440251572327044,
+     "waiting_share": 0.018518518518518517,
+     "exited_share": 0.9213836477987422
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0032-151935",
+     "seed": 31,
+     "total": 0.1829,
+     "parts": {
+      "occupancy_map": 0.1069,
+      "occupancy_time": 0.258,
+      "motion": 0.2258,
+      "crossings": 0.1644,
+      "headways": 0.1929,
+      "spacing": 0.145
+     },
+     "crash_share": 0.052805280528052806,
+     "waiting_share": 0.00980392156862745,
+     "exited_share": 0.9471947194719472
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0032-151935",
+     "seed": 32,
+     "total": 0.1809,
+     "parts": {
+      "occupancy_map": 0.1036,
+      "occupancy_time": 0.256,
+      "motion": 0.2205,
+      "crossings": 0.1658,
+      "headways": 0.1947,
+      "spacing": 0.1442
+     },
+     "crash_share": 0.04590163934426229,
+     "waiting_share": 0.0032679738562091504,
+     "exited_share": 0.9540983606557377
+    },
+    {
+     "clip": "ngoclam-20261117-seg-0032-151935",
+     "seed": 33,
+     "total": 0.1814,
+     "parts": {
+      "occupancy_map": 0.104,
+      "occupancy_time": 0.2565,
+      "motion": 0.2215,
+      "crossings": 0.1688,
+      "headways": 0.1968,
+      "spacing": 0.142
+     },
+     "crash_share": 0.04276315789473684,
+     "waiting_share": 0.006535947712418301,
+     "exited_share": 0.9572368421052632
+    }
+   ]
+  }
+ },
+ "wall_s": 35.8
+}

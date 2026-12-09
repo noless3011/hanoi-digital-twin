@@ -10,7 +10,7 @@ using UnityEngine;
 public static class CameraLaneExport
 {
     public const string Schema = "camera-lane-layout";
-    public const int Version = 2;
+    public const int Version = 3; // 3: lanes[].sections[].node holds the node id.
     private const float SampleStepM = 0.5f;
     private const float MaxGroundDistanceM = 300f;
     private const float EndNodeRadiusM = 5f;
@@ -77,7 +77,7 @@ public static class CameraLaneExport
         File.WriteAllText(path, TrafficJson.Encode(layout));
     }
 
-    private static Dictionary<string, object> CameraOut(Camera camera, FeedProjection projection)
+    public static Dictionary<string, object> CameraOut(Camera camera, FeedProjection projection)
     {
         var t = camera.transform;
         Matrix4x4 m = projection.WorldToClip;
@@ -118,9 +118,11 @@ public static class CameraLaneExport
             station += length;
         }
         // Traffic always runs from the first section to the last; left and right are as seen that way.
+        // Each section sits on a shared node; "node" is that node's id in the top-level "nodes" list.
         return TrafficJson.Obj("id", lane.id, "name", lane.name, "direction", "Forward",
             "width_m", (double)lane.width, "length_m", (double)station,
-            "sections", frames.Select(f => (object)TrafficJson.Obj("center", Vec(f.center), "left", Vec(f.left), "right", Vec(f.right))).ToList(),
+            "sections", frames.Select((f, i) => (object)TrafficJson.Obj("node", lane.sections[i].nodeId,
+                "center", Vec(f.center), "left", Vec(f.left), "right", Vec(f.right))).ToList(),
             "samples", samples);
     }
 
@@ -143,7 +145,7 @@ public static class CameraLaneExport
     private static bool InImage(Vector2? p) => p.HasValue && p.Value.x >= 0 && p.Value.x <= 1 && p.Value.y >= 0 && p.Value.y <= 1;
     private static object ImagePoint(Vector2? p) => p.HasValue ? new[] { p.Value.x, p.Value.y } : null;
 
-    private static (List<object> imagePoints, List<object> worldPoints) GroundCalibration(FeedProjection projection, float groundY)
+    public static (List<object> imagePoints, List<object> worldPoints) GroundCalibration(FeedProjection projection, float groundY)
     {
         var image = new List<object>(); var world = new List<object>();
         var plane = new Plane(Vector3.up, new Vector3(0, groundY, 0));

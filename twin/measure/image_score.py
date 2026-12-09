@@ -16,14 +16,16 @@ each a distance from 0 (the same) to 1:
                    metres), per group; Wasserstein / the video's mean
 
 The video side is the tracker's boxes; the simulation side is boxes projected straight from the simulation
-(image.from_result). Rendering the simulation and tracking it with the detector would put the detector's
+(image.from_simulation_file). Rendering the simulation and tracking it with the detector would put the detector's
 misses, merges and jitter on both sides, but takes minutes per clip on a GPU against 0.1 s here, so it is
 not done; the gap that leaves is in docs/twin.md section 4.
 
 occupancy_time and crossings line the two sides up in time, so they need the simulation to replay the
 video's own arrivals. total is the weighted mean (DEFAULT_WEIGHTS) of the parts both sides have data for.
 
-Score a saved simulation of a video's demand (twin.run --video ...) against that video:
+Score a simulation trajectories file (the C++ simulator's `--trajectories` output) against a video. Run the
+simulator on the video's demand (traffic_ppo --demand, file from python -m twin.measure.demand): it puts every
+tracked vehicle where and when it was seen, so both sides hold the same vehicles on the same clock:
 
     .venv\\Scripts\\python.exe -m twin.measure.image_score --layout L.camera-lanes.json --video V.trajectories.json `
         --simulation S.trajectories.json
@@ -233,7 +235,6 @@ def main(argv=None):
 
     from ..network import Network
     from . import image
-    from .demand import from_tracks
     from .tracks import load_matched
 
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -244,9 +245,8 @@ def main(argv=None):
     network, camera = Network.from_layout(args.layout), image.Camera(args.layout)
     gate_list = image.gates(camera)
     tracks, meta = load_matched(args.video, network)
-    shift = from_tracks(tracks, network)[1]["time_shift_s"]
     video = features(image.from_video(args.video, camera, tracks), gate_list)
-    projected = features(image.from_simulation_file(args.simulation, camera, time_shift=shift, duration=meta["duration_s"]), gate_list)
+    projected = features(image.from_simulation_file(args.simulation, camera, duration=meta["duration_s"]), gate_list)
     s = score(video, projected)
     print(f"video_vs_simulation      {s['total']:.4f}  {json.dumps(s['parts'])}")
     return 0

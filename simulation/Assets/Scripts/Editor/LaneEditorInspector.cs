@@ -167,6 +167,8 @@ public class LaneEditorInspector : Editor
         EditorGUILayout.Space();
         if (GUILayout.Button(new GUIContent("Export camera lane layout", "Writes " + CameraLaneExport.DefaultPath(editor)), GUILayout.Height(26)))
             pending = () => ExportCameraLanes(editor);
+        if (GUILayout.Button(new GUIContent("Export lane graph (compact)", "Nodes, lanes, lights and the export camera, without per-sample data. Writes " + LaneGraphExport.DefaultPath(editor)), GUILayout.Height(22)))
+            pending = () => ExportLaneGraph(editor);
         if (!string.IsNullOrEmpty(editor.Status)) EditorGUILayout.LabelField(editor.Status, EditorStyles.wordWrappedMiniLabel);
         RunPending();
     }
@@ -926,6 +928,24 @@ public class LaneEditorInspector : Editor
         {
             Debug.LogError("Camera lane export failed: " + error.Message, editor);
             EditorUtility.DisplayDialog("Camera lane layout", "Export failed:\n" + error.Message, "OK");
+        }
+        GUIUtility.ExitGUI();
+    }
+
+    private static void ExportLaneGraph(LaneEditor editor)
+    {
+        try
+        {
+            string path = LaneGraphExport.DefaultPath(editor);
+            LaneGraphExport.Write(path, LaneGraphExport.Build(editor));
+            AssetDatabase.Refresh();
+            Debug.Log("Exported lane graph: " + path, editor);
+            EditorUtility.DisplayDialog("Lane graph", "Exported to:\n" + path, "OK");
+        }
+        catch (Exception error)
+        {
+            Debug.LogError("Lane graph export failed: " + error.Message, editor);
+            EditorUtility.DisplayDialog("Lane graph", "Export failed:\n" + error.Message, "OK");
         }
         GUIUtility.ExitGUI();
     }

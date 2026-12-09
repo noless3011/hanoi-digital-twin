@@ -1,0 +1,27 @@
+{
+  "validation_nll": 0.17522914707660675,
+  "best_epoch": 3,
+  "rmse": {
+    "acceleration_mps2": 0.7005000114440918,
+    "lateral_speed_mps": 0.387800008058548
+  },
+  "rmse_predict_average": {
+    "acceleration_mps2": 0.9179999828338623,
+    "lateral_speed_mps": 0.40119999647140503
+  },
+  "explained_variance": {
+    "acceleration_mps2": 0.4180000126361847,
+    "lateral_speed_mps": 0.06499999761581421
+  },
+  "samples": 67017,
+  "args": {
+    "dataset": "out\\test\\dataset.npz",
+    "out": "out\\test\\model.pt",
+    "epochs": "3",
+    "batch": "4096",
+    "lr": "0.002",
+    "hidden": "256",
+    "layers": "3",
+    "seed": "0"
+  }
+}

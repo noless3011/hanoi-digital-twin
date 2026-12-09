@@ -1,0 +1,27 @@
+{
+  // traffic_ppo --video-clone clone.json: neural drivers cloned from video (src/ppo/video_clone.hpp, docs/twin.md 2c).
+  // Paths are relative to this file. Make the demand files first:
+  //   python -m twin.calibrate.compare prepare --layout <scene>.camera-lanes.json --video data\<scene>-tracks\*.trajectories.json --out runs\clone\clips
+  "street": "street.json",
+  "vehicles": "vehicles.json",
+  // training clips: every Ngoc Lam clip except the held-out ones (patterns: * in the file name only)
+  "demand": ["../runs/clone/clips/*-seg-000*.demand.json", "../runs/clone/clips/*-seg-001*.demand.json",
+             "../runs/clone/clips/*-seg-0020-*.demand.json", "../runs/clone/clips/*-seg-0029-*.demand.json",
+             "../runs/clone/clips/*-seg-003*.demand.json", "../runs/clone/clips/*-seg-004*.demand.json"],
+  // each DAgger round is checked on these (the choice-model fit's held-out clips)
+  "evalDemand": ["../runs/clone/clips/*-seg-0021-*.demand.json", "../runs/clone/clips/*-seg-0022-*.demand.json",
+                 "../runs/clone/clips/*-seg-0023-*.demand.json", "../runs/clone/clips/*-seg-0024-*.demand.json",
+                 "../runs/clone/clips/*-seg-0025-*.demand.json", "../runs/clone/clips/*-seg-0026-*.demand.json",
+                 "../runs/clone/clips/*-seg-0027-*.demand.json", "../runs/clone/clips/*-seg-0028-*.demand.json"],
+  "output": "../runs/clone/ngoclam",
+  "init": null,                    // or a policy.bin to start from
+  "seed": 1,
+  "network": { "hidden": [64, 64], "lstm": 0 },
+  "teacher": { "maxLead": 3.0, "gapTime": 1.5, "speedTau": 0.6, "lookTime": 0.8, "minLook": 2.5, "accelWindow": 0.4 },
+  "dropBeforeFailure": 2.0,        // [s] cut before an at-fault crash / leaving the road while the teacher drove
+  "overtime": 15.0,                // [s] a vehicle still driving this long after its track ended times out
+  "samplesPerType": 400000,
+  "clone": { "epochs": 30, "learningRate": 0.001, "minibatchSize": 512, "validation": 0.1, "patience": 5,
+             "logStd": [-1.6, -2.3] },
+  "dagger": { "rounds": 6, "samplesPerType": 300000, "beta": [0.5, 0.2, 0.0] }
+}

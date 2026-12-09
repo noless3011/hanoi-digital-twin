@@ -18,7 +18,7 @@ from matplotlib import font_manager
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT_PDF = ROOT / "docs" / "parameter-sensitivity.pdf"
-FIG_DIR = ROOT / "runs" / "twin" / "sensitivity-figures"
+FIG_DIR = ROOT / "media" / "figures" / "sensitivity"
 RUNS = {"choice": ROOT / "runs/twin/sensitivity-choice/sensitivity.json",
         "priority": ROOT / "runs/twin/sensitivity-priority/sensitivity.json"}
 

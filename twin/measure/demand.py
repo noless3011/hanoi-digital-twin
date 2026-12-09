@@ -1,18 +1,35 @@
-"""Video demand: which vehicles entered, when, on which route, so the simulation replays the same traffic.
+"""Video demand: the vehicles of a video, for the C++ simulator to put on the road where and when they were seen.
 
-A (stitched) track that is first seen near the start of the visible part of its route is an arrival.
-Its time at the route start is extrapolated back from its first sighting. Tracks first seen further in
-are tracker re-acquisitions that stitching could not join; they are counted, not replayed.
+to_json / main: the demand file (twin-demand version 2, read by traffic_ppo --demand, src/env/demand.hpp). It
+holds every (stitched, smoothed) track: its ground positions every SAMPLE_DT seconds, the route it was matched
+to (lane names) and its free speed (seen_speed). The simulator decides how to play each one: driven from
+where it is first seen on the road to where it is last seen, or played back as recorded when it is off the
+road, standing or too short to drive. There is no random traffic.
 
-A track that disappears before its route splits has several candidate routes; it gets one drawn from
-the turning shares of tracks from the same entry that were seen past the split (seeded, so the same
-video always gives the same demand).
+from_tracks: the older view of demand as arrivals at the start of each route (a track first seen near the
+start of the visible part of its route, its time extrapolated back to the route start; tracks first seen
+further in are counted, not used). Kept for analysis. A track that disappears before its route splits has
+several candidate routes; it gets one drawn from the turning shares of tracks from the same entry that were
+seen past the split (seeded, so the same video always gives the same demand).
 """
 from __future__ import annotations
 
+from dataclasses import dataclass, field
+
 import numpy as np
 
-from ..engine import Arrival
+
+@dataclass(order=True)
+class Arrival:
+    """One vehicle entering a route: when, what, where across the road and how fast."""
+    t: float
+    kind: str = field(compare=False)
+    route: int = field(compare=False)
+    uid: int = field(compare=False, default=-1)
+    d: float | None = field(compare=False, default=None)   # sideways offset at entry (None: preferred)
+    v: float | None = field(compare=False, default=None)   # entry speed (None: free)
+    v0: float | None = field(compare=False, default=None)  # this driver's desired speed (None: sampled)
+    v_seen: float | None = field(compare=False, default=None)  # speed seen on video (None: not seen)
 
 ENTRY_TOLERANCE_M = 15.0
 SEEN_PERCENTILE = 85        # a track's free speed: this percentile of its smoothed speed
@@ -143,3 +160,69 @@ def apply_turning(arrivals, turning, shifts):
         out.append(Arrival(t, a.kind, route, a.uid, d, a.v, a.v0, a.v_seen))
     out.sort()
     return out
+
+
+# ------------------------------------------------------------------ file for the C++ simulator
+
+DEMAND_SCHEMA = "twin-demand"
+DEMAND_VERSION = 2
+SAMPLE_DT = 0.2   # seconds between the positions written per track
+
+
+def to_json(tracks, network, layout, *, meta, sample_dt=SAMPLE_DT):
+    """Every track as a twin-demand file (version 2) for the C++ simulator. `layout`: the parsed camera-lanes
+    JSON (lane names: the simulator's lane graph is exported from the same Unity scene). Times are video
+    times."""
+    from .tracks import STEP
+    names = {lane["id"]: lane["name"] for lane in layout["lanes"]}
+    step = max(int(round(sample_dt / STEP)), 1)   # tracks are on the tracks.STEP grid
+    rows = []
+    for tr in tracks:
+        idx = np.arange(0, len(tr.t), step)
+        route = [names[i] for i in network.routes[tr.route].lanes] if tr.route >= 0 else None
+        v = seen_speed(tr)
+        rows.append({"track_id": int(tr.id), "kind": tr.kind, "t0": round(float(tr.t[0]), 3), "route": route,
+                     "seen_speed_mps": None if v is None else round(v, 3),
+                     "xz": [round(float(c), 2) for c in tr.xy[idx].reshape(-1)]})
+    rows.sort(key=lambda r: r["t0"])
+    return {"schema": DEMAND_SCHEMA, "version": DEMAND_VERSION, "feed": meta.get("feed"), "video": meta.get("path"),
+            "duration_s": round(float(meta["duration_s"]), 3), "sample_dt": round(step * STEP, 6),
+            "vehicles": rows}
+
+
+def write(video, layout_path, out, network=None):
+    """Writes the demand file of one video; returns (number of tracks, of them on a route, duration)."""
+    import json
+    from pathlib import Path
+
+    from ..network import Network
+    from .tracks import load_matched
+    network = network or Network.from_layout(layout_path)
+    layout = json.loads(Path(layout_path).read_text(encoding="utf-8-sig"))
+    tracks, meta = load_matched(video, network)
+    Path(out).write_text(json.dumps(to_json(tracks, network, layout, meta=meta)), encoding="utf-8")
+    return len(tracks), sum(tr.route >= 0 for tr in tracks), meta["duration_s"]
+
+
+def main(argv=None):
+    import argparse
+    from pathlib import Path
+
+    from ..network import Network
+
+    ap = argparse.ArgumentParser(description="Write a video's vehicles as a demand file for traffic_ppo --demand.")
+    ap.add_argument("--layout", type=Path, required=True, help="camera-lanes JSON of the scene")
+    ap.add_argument("--video", type=Path, nargs="+", required=True, help="video *.trajectories.json file(s)")
+    ap.add_argument("--out", type=Path, help="output file (one video only; default: <video>.demand.json)")
+    args = ap.parse_args(argv)
+    if args.out and len(args.video) > 1:
+        ap.error("--out takes one --video")
+    network = Network.from_layout(args.layout)
+    for video in args.video:
+        out = args.out or video.with_name(video.name.replace(".trajectories.json", "") + ".demand.json")
+        n, on_route, duration = write(video, args.layout, out, network)
+        print(f"{video.name}: {n} tracks ({on_route} on a drawn route), {duration:.0f} s -> {out}")
+
+
+if __name__ == "__main__":
+    main()

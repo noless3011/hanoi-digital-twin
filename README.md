@@ -1,46 +1,58 @@
 # Digital twin, traffic simulation, and video inference
 
-The traffic simulation is a light Python engine ([`twin/`](twin), design in
-[docs/twin.md](docs/twin.md)): deterministic for a seed, no rendering. Driver
-behaviour is a separate model the engine asks each step: the choice model, in which
-each driver compares a few actions and takes the cheapest (a constant-speed model is
-kept as the baseline). The engine does not prevent overlaps; it scores every
-contact between vehicles. Unity only plays trajectories back, and can render them
-to a video from the feed camera. Recorded videos are tracked by RF-DETR and
-exported as per-frame trajectories ([perception/README.md](perception/README.md));
-`twin/measure` extracts the demand (arrivals) to replay and scores a simulation
-against the video in the camera image; `twin/calibrate` fits the model's
-parameters to that score.
+The traffic simulation is a C++ program ([`twin/`](twin), design in
+[docs/twin.md](docs/twin.md)): roads exported from Unity's Lane Editor, vehicles
+driven by the choice model, IDM, or neural networks trained with PPO, an
+interactive viewer, and headless runs that write vehicle trajectories. Unity only
+plays trajectories back, and can render them to a video from the feed camera.
+Recorded videos are tracked by RF-DETR and exported as per-frame trajectories
+([perception/README.md](perception/README.md)); `twin/measure` (Python) extracts
+the demand and scores a simulation's trajectories against the video in the camera
+image.
 
-Replaced code (the previous interaction model, and the older Unity C# system with its
-decision detection, Optuna calibration and C# validation) is kept in git under the tag
-`archive/snapshots-20261116`: `git show archive/snapshots-20261116:backup/<path>`.
+Replaced code is kept in git under tags: the Python simulator, its behaviour models
+and CMA-ES calibration under `archive/python-twin-20261123`
+(`git show archive/python-twin-20261123:twin/<path>`); the earlier interaction model
+and the Unity C# system with its decision detection, Optuna calibration and C#
+validation under `archive/snapshots-20261116`
+(`git show archive/snapshots-20261116:backup/<path>`).
 
 | Folder | Purpose |
 | --- | --- |
-| `twin/` | Simulation engine (`engine.py`), driver behaviour models (`behaviour/`), measurement and the image-space score (`measure/`), fitting (`calibrate/`). |
+| `twin/` | The C++ simulator (`src/`, CMake; drivers, PPO training, viewer) and, in Python, measurement and the image-space score (`measure/`). |
 | `simulation/` | Unity scenes, lane authoring (exports the road layout), camera tools, and the trajectory player. |
 | `feed/` | Video adapters and recorders for iHanoi cameras, files, YouTube, and browser publishers. |
 | `perception/` | RF-DETR detection and tracking, endpoint/trajectory export, model weights, and detector training (`training/`). |
-| `runs/` | Generated outputs: trajectories, reports, calibration runs (not in git). |
-| `data/` | Recorded camera datasets (`feed/record_dataset.py`, not in git). |
+| `ui/` | Control panel (`ui.bat`): track clips, fit the simulator, keep and compare parameter files. |
+| `data/` | Recorded camera clips (`feed/record_dataset.py`) and their tracks (`data/<scene>-tracks/`); not in git. |
+| `runs/` | Scratch output: fit runs, job logs, test renders (not in git; safe to clear). |
+| `media/` | Images and videos ([media/README.md](media/README.md)). |
 | `docs/` | Design notes (`twin.md`), thesis preparation material (`thesis-prep/`), and report tools (`tools/`). |
+
+## Control panel
+
+```powershell
+.\ui.bat          # http://127.0.0.1:8765
+```
+
+Track a camera's clips, pick fit and held-out clips, run the fit, watch it live, keep the result
+(`twin/params/`) and make it the default. See [docs/twin.md](docs/twin.md), section 2b.
 
 ## Simulate and play back
 
 ```powershell
-$L = "simulation\Assets\StreamingAssets\Traffic\buoi-hht.camera-lanes.json"
-.\.venv\Scripts\python.exe -m twin.run --layout $L --video runs\buoi-hht\buoi-hht-20261106-seg-0010-092146.trajectories.json `
-    --params runs\twin\fit2\fitted.params.json --out simulation\Assets\StreamingAssets\Traffic\simulation.trajectories.json
+cd twin
+.\buildnrun.bat --headless 180 --trajectories ..\simulation\Assets\StreamingAssets\Traffic\simulation.trajectories.json
+.\buildnrun.bat                    # or watch it live in the viewer
 ```
 
-`--params` is optional (the model's defaults are used without it); `python -m
-twin.calibrate.search` writes that file. Open `simulation` with Unity **6000.6.4f1**, open a scene in `Assets/Scenes/`
-(`buoi-hht`, `caugiay-tranduykien`, `yenphu-hangthan`) and enter Play mode: the
-`TrajectoryPlayer` plays `StreamingAssets/Traffic/simulation.trajectories.json`
-(or any video trajectories file). Export a scene's road layout with **Export camera
-lane layout** on its LaneEditor; `twin` builds routes from that file. Measurement
-and the full workflow are in [docs/twin.md](docs/twin.md).
+`build.bat` needs MinGW-w64 GCC, CMake and Ninja (see the file). Open `simulation` with Unity
+**6000.6.4f1**, open a scene in `Assets/Scenes/` (`ngoclam`, `buoi-hht`, `caugiay-tranduykien`,
+`yenphu-hangthan`) and enter Play mode: the `TrajectoryPlayer` plays
+`StreamingAssets/Traffic/simulation.trajectories.json` (or any video trajectories file). The simulator
+reads a scene's road graph exported by the Lane Editor (`*.lane-graph.json`); `twin/measure` builds
+routes from the **camera lane layout** export. Training, the viewer and measurement are in
+[docs/twin.md](docs/twin.md).
 
 The Main Camera also draws projected vehicle bounding boxes with C# TrackTrack
 IDs and trails. No detection model is used in Unity.

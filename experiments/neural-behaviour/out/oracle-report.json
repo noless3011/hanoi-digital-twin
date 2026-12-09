@@ -1,0 +1,319 @@
+{
+  "probes": {
+    "bus_stop": {
+      "target": "a",
+      "with": "bus 5 m into the east exit at 6 m/s",
+      "without": "same bus on the west exit",
+      "with_values": {
+        "truth": -1.4350451706627165,
+        "truth_no_eggs": 0.6539370669755371,
+        "network": -0.22027450799942017
+      },
+      "without_values": {
+        "truth": 0.6539370669755371,
+        "truth_no_eggs": 0.6539370669755371,
+        "network": 0.08029913157224655
+      },
+      "effect": {
+        "truth": -2.0889822376382536,
+        "truth_no_eggs": 0.0,
+        "network": -0.3005736395716667
+      }
+    },
+    "bus_shy": {
+      "target": "a",
+      "with": "car 15 m behind a bus, both 4 m/s",
+      "without": "car 15 m behind a car, both 4 m/s",
+      "with_values": {
+        "truth": -0.551908068646715,
+        "truth_no_eggs": 1.14136963788558,
+        "network": -0.13454017043113708
+      },
+      "without_values": {
+        "truth": 1.1569177187472537,
+        "truth_no_eggs": 1.1569177187472537,
+        "network": 0.8049442768096924
+      },
+      "effect": {
+        "truth": -1.7088257873939687,
+        "truth_no_eggs": -0.015548080861673697,
+        "network": -0.9394844472408295
+      }
+    },
+    "light_jump": {
+      "target": "a",
+      "with": "motorcycle first at a red line, queue behind, green in 1.5 s",
+      "without": "same, green in 8 s",
+      "with_values": {
+        "truth": 2.199944388473464,
+        "truth_no_eggs": 0.0,
+        "network": 1.2250478267669678
+      },
+      "without_values": {
+        "truth": 0.0,
+        "truth_no_eggs": 0.0,
+        "network": 0.029846951365470886
+      },
+      "effect": {
+        "truth": 2.199944388473464,
+        "truth_no_eggs": 0.0,
+        "network": 1.1952008754014969
+      }
+    },
+    "right_on_red": {
+      "target": "a",
+      "with": "car at 5 m/s, 12 m before a red line, turning right",
+      "without": "same car going straight",
+      "with_values": {
+        "truth": 1.252782049574984,
+        "truth_no_eggs": -0.38541258120054955,
+        "network": 0.5738121271133423
+      },
+      "without_values": {
+        "truth": -0.25419771631932164,
+        "truth_no_eggs": -0.25419771631932164,
+        "network": -0.3872056305408478
+      },
+      "effect": {
+        "truth": 1.5069797658943056,
+        "truth_no_eggs": -0.1312148648812279,
+        "network": 0.9610177576541901
+      }
+    },
+    "tailgate_yield": {
+      "target": "ddot",
+      "with": "motorcycle at 5 m/s, car 1.5 m behind at 5.5 m/s",
+      "without": "same motorcycle, nobody behind",
+      "with_values": {
+        "truth": 0.9686400000000006,
+        "truth_no_eggs": 0.0,
+        "network": 0.6645159721374512
+      },
+      "without_values": {
+        "truth": 0.0,
+        "truth_no_eggs": 0.0,
+        "network": 0.013121179305016994
+      },
+      "effect": {
+        "truth": 0.9686400000000006,
+        "truth_no_eggs": 0.0,
+        "network": 0.6513947928324342
+      }
+    }
+  },
+  "closed_loop": {
+    "truth": {
+      "bus_stop": {
+        "east_exit_buses_stopping": 1.0,
+        "other_exit_buses_stopping": 0.0,
+        "buses": [
+          16,
+          39
+        ]
+      },
+      "bus_shy": {
+        "median_time_gap_behind_bus_s": 4.7043607303059165,
+        "median_time_gap_behind_others_s": 1.9731586426334975
+      },
+      "light_jump": {
+        "motorcycle_crossed_before_green": 0.3230769230769231,
+        "car_crossed_before_green": 0.0,
+        "median_motorcycle_crossing_s_before_green": -1.6000000000000227
+      },
+      "right_on_red": {
+        "cars_right_crossing_on_red": 0.21568627450980393,
+        "cars_straight_crossing_on_red": 0.0
+      },
+      "tailgate_yield": {
+        "mean_rightward_speed_tailgated": 0.3876423047513421,
+        "mean_rightward_speed_otherwise": -0.00950818792203446
+      },
+      "general": {
+        "median_speed_motorcycle_in_view": 1.2444890274613951,
+        "median_speed_car_in_view": 0.9025406220785082,
+        "median_speed_bus_in_view": 1.0089670062208902,
+        "stopped_share_in_view": 0.4280149574635884,
+        "vehicles_per_minute": 90.1,
+        "overlaps_per_frame": 1.1990008326394672,
+        "vehicle_minutes": 773.6766666666667
+      }
+    },
+    "truth_no_eggs": {
+      "bus_stop": {
+        "east_exit_buses_stopping": 0.0,
+        "other_exit_buses_stopping": 0.0,
+        "buses": [
+          15,
+          53
+        ]
+      },
+      "bus_shy": {
+        "median_time_gap_behind_bus_s": 1.8222851906849677,
+        "median_time_gap_behind_others_s": 1.8943136160309348
+      },
+      "light_jump": {
+        "motorcycle_crossed_before_green": 0.0,
+        "car_crossed_before_green": 0.0,
+        "median_motorcycle_crossing_s_before_green": -3.25
+      },
+      "right_on_red": {
+        "cars_right_crossing_on_red": 0.0,
+        "cars_straight_crossing_on_red": 0.0
+      },
+      "tailgate_yield": {
+        "mean_rightward_speed_tailgated": -0.0007563805861125531,
+        "mean_rightward_speed_otherwise": 0.0006603243535915349
+      },
+      "general": {
+        "median_speed_motorcycle_in_view": 1.8328001369213416,
+        "median_speed_car_in_view": 1.2701571987197355,
+        "median_speed_bus_in_view": 1.468709714506686,
+        "stopped_share_in_view": 0.3927665748213894,
+        "vehicles_per_minute": 96.9,
+        "overlaps_per_frame": 0.08243130724396336,
+        "vehicle_minutes": 722.9150000000001
+      }
+    },
+    "network": {
+      "bus_stop": {
+        "east_exit_buses_stopping": 0.625,
+        "other_exit_buses_stopping": 0.0,
+        "buses": [
+          8,
+          52
+        ]
+      },
+      "bus_shy": {
+        "median_time_gap_behind_bus_s": 4.5399899254785465,
+        "median_time_gap_behind_others_s": 1.9645476108796318
+      },
+      "light_jump": {
+        "motorcycle_crossed_before_green": 0.5359116022099447,
+        "car_crossed_before_green": 0.3188405797101449,
+        "median_motorcycle_crossing_s_before_green": 1.1999999999999886
+      },
+      "right_on_red": {
+        "cars_right_crossing_on_red": 0.1016949152542373,
+        "cars_straight_crossing_on_red": 0.1386861313868613
+      },
+      "tailgate_yield": {
+        "mean_rightward_speed_tailgated": 0.09994978126615033,
+        "mean_rightward_speed_otherwise": 4.626310379017402e-05
+      },
+      "general": {
+        "median_speed_motorcycle_in_view": 1.0332307868501542,
+        "median_speed_car_in_view": 0.6330052800476551,
+        "median_speed_bus_in_view": 0.17313499654880163,
+        "stopped_share_in_view": 0.41111638005277923,
+        "vehicles_per_minute": 94.5,
+        "overlaps_per_frame": 25.06661115736886,
+        "vehicle_minutes": 992.13
+      }
+    }
+  },
+  "in_training_data": {
+    "bus_stop": {
+      "samples": [
+        2270,
+        1155
+      ],
+      "data": [
+        -0.76595538854599,
+        0.5383952260017395
+      ],
+      "network": [
+        -0.6718917489051819,
+        0.5156365036964417
+      ]
+    },
+    "bus_shy": {
+      "samples": [
+        14246,
+        156418
+      ],
+      "data": [
+        0.03409228473901749,
+        0.11101175099611282
+      ],
+      "network": [
+        0.05784585326910019,
+        0.13588854670524597
+      ]
+    },
+    "light_jump": {
+      "samples": [
+        3053,
+        78944
+      ],
+      "data": [
+        0.7884557843208313,
+        -0.01290793064981699
+      ],
+      "network": [
+        0.7303007245063782,
+        -0.026881657540798187
+      ]
+    },
+    "right_on_red": {
+      "samples": [
+        1839,
+        5523
+      ],
+      "data": [
+        -0.859108030796051,
+        -1.2388588190078735
+      ],
+      "network": [
+        -0.7909361720085144,
+        -1.1710985898971558
+      ]
+    },
+    "tailgate_yield": {
+      "samples": [
+        25739,
+        350960
+      ],
+      "data": [
+        0.3746231198310852,
+        -0.004107484128326178
+      ],
+      "network": [
+        0.28573235869407654,
+        -0.00928196869790554
+      ]
+    }
+  },
+  "verdict": {
+    "bus_stop": {
+      "closed_loop_share": 0.625,
+      "discovered": true,
+      "probe_share": 0.1438852059898255,
+      "in_data_share": 0.9104363806455422
+    },
+    "bus_shy": {
+      "closed_loop_share": 0.9444356172815094,
+      "discovered": true,
+      "probe_share": 0.5456496372773416,
+      "in_data_share": 1.0146026387559188
+    },
+    "light_jump": {
+      "closed_loop_share": 0.6718864982136661,
+      "discovered": true,
+      "probe_share": 0.5432868583695626,
+      "in_data_share": 0.9448673154298106
+    },
+    "right_on_red": {
+      "closed_loop_share": -0.17150472934216587,
+      "discovered": false,
+      "probe_share": 0.6667294606003847,
+      "in_data_share": 1.0010839468661992
+    },
+    "tailgate_yield": {
+      "closed_loop_share": 0.25421114358844815,
+      "discovered": false,
+      "probe_share": 0.6724838875458723,
+      "in_data_share": 0.7789556067235559
+    }
+  },
+  "interventions": 665
+}

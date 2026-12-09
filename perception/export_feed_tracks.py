@@ -6,6 +6,8 @@ is written under <out>/.work and moved into place only when complete, so a crash
 
     .venv\\Scripts\\python.exe perception\\export_feed_tracks.py buoi-hht --out data\\buoi-hht-tracks
 
+--only CLIP ... limits it to some clips (named <folder>-<stem>).
+
 Output per clip: <feed>-<date>-seg-NNNN-HHMMSS.endpoints.json / .trajectories.json / .log
 """
 from __future__ import annotations
@@ -26,6 +28,8 @@ def main(argv=None):
     parser.add_argument("feed", help="Camera name, e.g. buoi-hht (data folders <feed>-YYYYMMDD...)")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--data", type=Path, default=ROOT / "data")
+    parser.add_argument("--only", nargs="+", metavar="CLIP",
+                        help="Track only these clips, named <folder>-<stem>, e.g. ngoclam-20261117-seg-0001-134800")
     parser.add_argument("--calibration", type=Path,
                         help="Default: simulation/Assets/StreamingAssets/Traffic/<feed>.camera-lanes.json")
     args, extra = parser.parse_known_args(argv)   # anything else goes to export_vehicle_endpoints.py
@@ -36,6 +40,12 @@ def main(argv=None):
     clips = []
     for folder in sorted(p for p in args.data.iterdir() if p.is_dir() and re.match(rf"{re.escape(args.feed)}-\d{{8}}", p.name)):
         clips += [v for v in sorted(folder.glob("seg-*.mp4")) if not v.name.endswith(".partial.mp4")]
+    if args.only:
+        wanted = set(args.only)
+        clips = [v for v in clips if f"{v.parent.name}-{v.stem}" in wanted]
+        missing = wanted - {f"{v.parent.name}-{v.stem}" for v in clips}
+        if missing:
+            raise SystemExit(f"No such clip: {', '.join(sorted(missing))}")
     work = args.out / ".work"
     work.mkdir(parents=True, exist_ok=True)
     todo = [v for v in clips if not all((args.out / f"{v.parent.name}-{v.stem}.{k}.json").exists()

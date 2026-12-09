@@ -1,4 +1,4 @@
-"""Vehicle kinds and their body sizes. Shared by the engine (bodies, contacts) and measurement."""
+"""Vehicle kinds and their body sizes. Used by measurement (box sizes in the camera image)."""
 
 KINDS = ("motorcycle", "bicycle", "car", "van", "truck", "bus")
 # Body length and width (m). Not calibrated.

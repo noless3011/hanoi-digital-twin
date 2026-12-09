@@ -1,0 +1,28 @@
+{
+  "validation_nll": -0.43578818440437317,
+  "best_epoch": 16,
+  "rmse": {
+    "acceleration_mps2": 0.5081999897956848,
+    "lateral_speed_mps": 0.1834000051021576
+  },
+  "rmse_predict_average": {
+    "acceleration_mps2": 0.9319999814033508,
+    "lateral_speed_mps": 0.29019999504089355
+  },
+  "explained_variance": {
+    "acceleration_mps2": 0.703000009059906,
+    "lateral_speed_mps": 0.6010000109672546
+  },
+  "samples": 1240469,
+  "args": {
+    "dataset": "out\\oracle-dataset.npz",
+    "out": "out\\oracle-model.pt",
+    "epochs": "40",
+    "batch": "4096",
+    "lr": "0.002",
+    "hidden": "256",
+    "layers": "3",
+    "seed": "0",
+    "beta": "1.0"
+  }
+}

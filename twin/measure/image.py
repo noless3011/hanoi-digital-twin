@@ -6,7 +6,7 @@ is not asked to reproduce the others); broken tracks keep the id they were stitc
 
 Simulation: each vehicle is a box of its kind's length, width and height on the road, projected through
 the layout's camera (`camera.world_to_clip`, the same matrix Unity renders with); its image box is the
-box around the eight projected corners (from_result). The simulation is not rendered and passed through
+box around the eight projected corners (from_simulation_file). The simulation is not rendered and passed through
 the detector, which would take minutes per clip on a GPU; so the projected boxes have none of the
 detector's misses, merges and jitter that the video's boxes have (docs/twin.md section 4).
 
@@ -75,14 +75,17 @@ def _build(camera, duration, step, t, tid, group, box):
 
 # ------------------------------------------------------------------ video
 
-def from_video(path, camera, matched_tracks=None, *, time_shift=0.0, duration=None):
+def from_video(path, camera, matched_tracks=None, *, on_route_only=False, time_shift=0.0, duration=None):
     """Boxes from a video trajectories JSON. matched_tracks: the stitched, route-matched tracks of the same
-    file (tracks.load_matched); when given, only tracks on a route are kept, under their stitched id.
-    time_shift and duration move the boxes onto another clock (as from_result)."""
+    file (tracks.load_matched); when given, only those tracks are kept, under their stitched id, and with
+    on_route_only only the ones on a drawn route (the simulation once replayed only those; now it replays
+    every track, see measure/demand.py). time_shift and duration move the boxes onto another clock (as
+    from_simulation_file)."""
     data = json.loads(Path(path).read_text(encoding="utf-8-sig"))
     stitched_id = None
     if matched_tracks is not None:
-        stitched_id = {raw: tr.id for tr in matched_tracks if tr.route >= 0 for raw in tr.source_ids}
+        stitched_id = {raw: tr.id for tr in matched_tracks if tr.route >= 0 or not on_route_only
+                       for raw in tr.source_ids}
     t, tid, group, box = [], [], [], []
     for v in data["vehicles"]:
         kind = KIND_MAP.get(v.get("kind"))
@@ -177,25 +180,11 @@ class Camera:
         return box, front.all(axis=1)
 
 
-def from_result(result, camera, *, time_shift=0.0, duration=None):
-    """Boxes of a simulation Result as the camera would see them. time_shift: seconds the simulation
-    started before the video (demand report's time_shift_s); duration: the video's length."""
-    from ..output import C
-    rows = result.samples
-    kinds = {v["uid"]: v["kind"] for v in result.vehicles}
-    uid = rows[:, C["uid"]].astype(np.int64)
-    uniq, inverse = np.unique(uid, return_inverse=True)
-    dims = np.array([DIMENSIONS[kinds[int(u)]] + (HEIGHTS[kinds[int(u)]],) for u in uniq])[inverse]
-    group = np.array([0 if kinds[int(u)] in TWO_WHEEL else 1 for u in uniq])[inverse]
-    box, front = camera.boxes(rows[:, [C["x"], C["y"]]], rows[:, [C["hx"], C["hy"]]], dims[:, 0], dims[:, 1], dims[:, 2])
-    inside = front & (box[:, 2] > 0) & (box[:, 0] < 1) & (box[:, 3] > 0) & (box[:, 1] < 1)
-    t = rows[:, C["t"]] - time_shift
-    duration = float(duration if duration is not None else result.end_t - time_shift)
-    return _build(camera, duration, result.dt, t[inside], uid[inside], group[inside], np.clip(box[inside], 0, 1))
-
-
 def from_simulation_file(path, camera, *, time_shift=0.0, duration=None):
-    """The same from a saved simulation trajectories JSON (Result.save)."""
+    """Boxes of a simulation as the camera would see them, from its vehicle-trajectories JSON (written by
+    the C++ simulator, `traffic_ppo --headless --trajectories FILE`). time_shift: seconds the simulation
+    started before the video (0 with today's demand files: simulation time is video time); duration: the
+    video's length."""
     data = json.loads(Path(path).read_text(encoding="utf-8-sig"))
     t, tid, group, xy, heading, dims = [], [], [], [], [], []
     for v in data["vehicles"]:

@@ -1,0 +1,119 @@
+{
+ "schema": "twin-params",
+ "version": 2,
+ "model": "priority",
+ "values": {
+  "v_free": 7.0,
+  "v_r0_k0": 7.0,
+  "v_r0_k1": 7.0,
+  "v_r0_k2": 7.0,
+  "v_r0_k3": 7.0,
+  "keep": 0.070791476069472,
+  "spread": 0.22818729358570233,
+  "large": 1.1155281906032868,
+  "T": 0.5579590868218921,
+  "s0": 1.297594356659196,
+  "clat": 0.4381041489604882
+ },
+ "specs": [
+  [
+   "v_free",
+   7.0,
+   2.5,
+   13.0,
+   true,
+   1,
+   "speed on routes without a profile (m/s)"
+  ],
+  [
+   "v_r0_k0",
+   7.0,
+   1.5,
+   13.0,
+   true,
+   1,
+   "speed on route 0 at 0/3 of its length (m/s)"
+  ],
+  [
+   "v_r0_k1",
+   7.0,
+   1.5,
+   13.0,
+   true,
+   1,
+   "speed on route 0 at 1/3 of its length (m/s)"
+  ],
+  [
+   "v_r0_k2",
+   7.0,
+   1.5,
+   13.0,
+   true,
+   1,
+   "speed on route 0 at 2/3 of its length (m/s)"
+  ],
+  [
+   "v_r0_k3",
+   7.0,
+   1.5,
+   13.0,
+   true,
+   1,
+   "speed on route 0 at 3/3 of its length (m/s)"
+  ],
+  [
+   "keep",
+   0.5,
+   0.0,
+   1.0,
+   false,
+   1,
+   "share of its observed entry speed a driver keeps"
+  ],
+  [
+   "spread",
+   0.15,
+   0.02,
+   0.5,
+   true,
+   1,
+   "spread of the random part of a driver's speed (log-normal sigma)"
+  ],
+  [
+   "large",
+   0.9,
+   0.5,
+   1.2,
+   false,
+   1,
+   "speed of cars, vans, trucks, buses relative to two-wheelers"
+  ],
+  [
+   "T",
+   1.0,
+   0.2,
+   2.5,
+   true,
+   2,
+   "time gap kept to a senior vehicle (s)"
+  ],
+  [
+   "s0",
+   1.0,
+   0.2,
+   3.0,
+   true,
+   2,
+   "gap kept to a senior vehicle at standstill (m)"
+  ],
+  [
+   "clat",
+   0.3,
+   0.05,
+   1.5,
+   true,
+   2,
+   "sideways clearance within which a senior vehicle is in the way (m)"
+  ]
+ ]
+}

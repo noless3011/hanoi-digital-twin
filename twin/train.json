@@ -1,0 +1,59 @@
+{
+  "name": "baseline",
+  "iterations": 300,
+  "seed": 1,
+  "balance": true,
+  "samplesPerType": 1000000,
+  "maxIterations": 0,
+  "street": "street.json",
+  "vehicles": "vehicles.json",
+  "demand": "../runs/ngoclam",
+  "init": null,
+  "output": {
+    "dir": "runs/baseline",
+    "saveEvery": 10
+  },
+  "env": {
+    "worlds": 8,
+    "rolloutSteps": 256,
+    "dt": 0.1,
+    "resetEvery": 20,
+    "maxEpisodeSeconds": 120,
+    "perception": {
+      "lookahead": 80,
+      "coneRange": 50,
+      "coneHalfAngleDeg": 60,
+      "routeNeighborRadius": 80,
+      "routeCorridor": 8
+    }
+  },
+  "network": {
+    "hidden": [
+      64,
+      64
+    ],
+    "initialLogStd": -0.5
+  },
+  "ppo": {
+    "learningRate": 0.0003,
+    "annealLearningRate": true,
+    "gamma": 0.99,
+    "lambda": 0.95,
+    "clip": 0.2,
+    "entropyCoef": 0,
+    "valueCoef": 0.5,
+    "maxGradNorm": 0.5,
+    "epochs": 10,
+    "minibatchSize": 256,
+    "targetKl": 0,
+    "normalizeAdvantages": true
+  },
+  "reward": {
+    "progress": 0.1,
+    "reachedExit": 5,
+    "crash": -5,
+    "offRoad": -5,
+    "lateral": 0.02,
+    "steering": 0
+  }
+}

@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin control</title>
+<style>
+:root {
+  --bg: #f6f6f4; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6b66; --line: #e2e2dc;
+  --accent: #2f6fd6; --accent-ink: #fff; --fit: #2f6fd6; --hold: #c2701e; --ok: #2e8a4e; --bad: #c23b3b;
+  --warn-bg: #fff4e0; --warn-ink: #7a4a08; --chip: #efefea; --sel: #e7efff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615; --panel: #1f1f1d; --ink: #ecece8; --muted: #9a9a93; --line: #34342f;
+    --accent: #6b9cf0; --accent-ink: #0d0d0c; --fit: #6b9cf0; --hold: #e39a4f; --ok: #5cbf7c; --bad: #e46a6a;
+    --warn-bg: #3a2b14; --warn-ink: #f2c98a; --chip: #2a2a27; --sel: #22304a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+header { display: flex; align-items: center; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--line);
+  background: var(--panel); position: sticky; top: 0; z-index: 5; }
+header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+header .grow { flex: 1; }
+nav { display: flex; gap: 4px; }
+nav button { background: none; border: 0; padding: 7px 12px; border-radius: 6px; color: var(--muted); font: inherit; cursor: pointer; }
+nav button.on { background: var(--chip); color: var(--ink); font-weight: 600; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; padding: 20px; max-width: 1500px; margin: 0 auto; }
+@media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+.panel h2 { font-size: 15px; margin: 0 0 4px; }
+.panel h3 { font-size: 13px; margin: 14px 0 6px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.hint { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.row.space { justify-content: space-between; }
+button.btn { font: inherit; padding: 7px 14px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel);
+  color: var(--ink); cursor: pointer; }
+button.btn:hover:not(:disabled) { border-color: var(--muted); }
+button.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+button.btn.danger { color: var(--bad); }
+button.btn.small { padding: 3px 9px; font-size: 12px; }
+button:disabled { opacity: .45; cursor: default; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; background: var(--chip);
+  font-size: 12px; color: var(--muted); white-space: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; }
+.dot.ok { background: var(--ok); } .dot.bad { background: var(--bad); } .dot.run { background: var(--accent); animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.scenes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.scene { border: 1px solid var(--line); background: var(--panel); border-radius: 9px; padding: 8px 14px; cursor: pointer; text-align: left; font: inherit; color: var(--ink); }
+.scene.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.scene small { display: block; color: var(--muted); font-size: 12px; }
+.clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin: 10px 0; }
+.clip { border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px; cursor: pointer; user-select: none; font-size: 12.5px;
+  background: var(--panel); position: relative; }
+.clip .st { font-size: 11px; color: var(--muted); }
+.clip.tracked .st { color: var(--ok); }
+.clip.now .st { color: var(--accent); }
+.clip.sel { background: var(--sel); border-color: var(--accent); }
+.clip.fit { background: var(--sel); border-color: var(--fit); }
+.clip.hold { border-color: var(--hold); background: color-mix(in srgb, var(--hold) 14%, var(--panel)); }
+.clip.off { opacity: .4; cursor: default; }
+.tag { position: absolute; top: 5px; right: 7px; font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+.clip.fit .tag { color: var(--fit); } .clip.hold .tag { color: var(--hold); }
+.warn { background: var(--warn-bg); color: var(--warn-ink); padding: 8px 12px; border-radius: 7px; font-size: 13px; margin: 10px 0; }
+.err { color: var(--bad); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 16px; }
+label.f { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: var(--muted); }
+label.f input, label.f select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+.names { display: flex; flex-wrap: wrap; gap: 6px; }
+.names label { display: inline-flex; gap: 5px; align-items: center; padding: 3px 9px; border: 1px solid var(--line); border-radius: 99px; font-size: 12.5px; cursor: pointer; }
+.bar { height: 6px; border-radius: 3px; background: var(--chip); overflow: hidden; margin: 6px 0 4px; }
+.bar > div { height: 100%; background: var(--accent); transition: width .5s; }
+.job { border-top: 1px solid var(--line); padding: 10px 0; }
+.job:first-of-type { border-top: 0; }
+.job .t { font-weight: 600; font-size: 13px; }
+.job .m { color: var(--muted); font-size: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.better { color: var(--ok); font-weight: 600; } .worse { color: var(--bad); font-weight: 600; }
+.fitcard { border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; margin-bottom: 10px; }
+.fitcard summary { cursor: pointer; list-style: none; }
+.fitcard summary::-webkit-details-marker { display: none; }
+.kpis { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 6px; }
+.kpi small { display: block; color: var(--muted); font-size: 11.5px; }
+.kpi b { font-size: 15px; font-variant-numeric: tabular-nums; }
+.range { position: relative; height: 8px; background: var(--chip); border-radius: 4px; min-width: 120px; }
+.range i { position: absolute; top: -3px; width: 3px; height: 14px; border-radius: 1px; }
+.range i.s { background: var(--muted); } .range i.f { background: var(--accent); }
+.edge { color: var(--hold); font-size: 11.5px; }
+dialog { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); width: min(900px, 92vw); padding: 0; }
+dialog::backdrop { background: rgba(0,0,0,.35); }
+dialog .hd { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+dialog pre { margin: 0; padding: 12px 16px; max-height: 70vh; overflow: auto; font: 12px/1.45 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+dialog form { padding: 16px; display: grid; gap: 10px; }
+.empty { color: var(--muted); padding: 10px 0; }
+#toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--panel); padding: 9px 16px;
+  border-radius: 8px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; max-width: 80vw; }
+#toast.show { opacity: 1; }
+svg.chart text { fill: var(--muted); font-size: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Twin control</h1>
+  <nav id="tabs">
+    <button data-tab="clips" class="on">1 · Clips &amp; tracking</button>
+    <button data-tab="fit">2 · Fit</button>
+    <button data-tab="results">3 · Results</button>
+    <button data-tab="params">4 · Parameters</button>
+  </nav>
+  <div class="grow"></div>
+  <span id="sys"></span>
+</header>
+
+<main>
+  <section id="content">
+    <div class="scenes" id="scenes"></div>
+
+    <div data-page="clips">
+      <div class="panel">
+        <div class="row space">
+          <div>
+            <h2>Clips of <span class="scene-name"></span></h2>
+            <p class="hint">Tracking finds every vehicle in a clip (RF-DETR + tracker) and saves its path to
+              <code id="tracks-dir"></code>. About 6 minutes per 3-minute clip (all 41 Ngọc Lâm clips: about 4.5 hours). Finished clips are kept if you stop, and tracking resumes where it left off.</p>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="track-all">Track all untracked</button>
+          <button class="btn" id="track-sel" disabled>Track selected</button>
+          <button class="btn small" id="sel-none">Clear selection</button>
+          <span class="chip" id="clip-count"></span>
+        </div>
+        <div class="warn">Tracking uses the GPU heavily. Don't run it while gaming.</div>
+        <div class="clips" id="clip-grid"></div>
+        <p class="hint">Click untracked clips to select them.</p>
+      </div>
+    </div>
+
+    <div data-page="fit" hidden>
+      <div class="panel">
+        <h2>Fit the simulator to <span class="scene-name"></span></h2>
+        <p class="hint">The fit searches the drivers' parameters (CMA-ES) so that the simulation looks like the video in the camera image.
+          It learns on the <b style="color:var(--fit)">fit</b> clips; the <b style="color:var(--hold)">held-out</b> clips are only used to check the result on traffic it never saw.</p>
+        <div id="fit-blocked"></div>
+        <h3>1 · Choose clips</h3>
+        <div class="row">
+          <button class="btn small" id="pick-split">First half fit, second half held out</button>
+          <button class="btn small" id="pick-alt">Alternate fit / held out</button>
+          <button class="btn small" id="pick-clear">Clear</button>
+          <span class="chip" id="pick-count"></span>
+        </div>
+        <div class="clips" id="fit-grid"></div>
+        <p class="hint">Click a tracked clip: fit → held out → not used. 8 fit + 8 held out is a good size.</p>
+
+        <h3>2 · Settings</h3>
+        <div class="grid2">
+          <label class="f">Starting parameters <select id="f-params"></select></label>
+          <label class="f">Generations <input id="f-gens" type="number" min="1" max="200" value="25"></label>
+          <label class="f">Candidates per generation <input id="f-pop" type="number" min="2" max="64" value="12"></label>
+          <label class="f">Workers (CPU processes) <input id="f-workers" type="number" min="1" value="8"></label>
+          <label class="f">Crash penalty weight <input id="f-crash" type="number" min="0" step="0.1" value="0.5"></label>
+          <label class="f">Name (optional) <input id="f-label" placeholder="e.g. crash1.5"></label>
+        </div>
+        <h3>Parameters to search</h3>
+        <div class="names" id="f-names"></div>
+        <p class="hint" style="margin-top:8px">Parameters left unticked keep the starting file's value.</p>
+        <div class="row" style="margin-top:14px">
+          <button class="btn primary" id="fit-start">Start fit</button>
+          <button class="btn" id="fit-quick" title="1 generation of 2 candidates on 1 worker: checks that everything works">Quick test (~1 min)</button>
+          <span class="chip" id="fit-eta"></span>
+        </div>
+        <p class="hint" style="margin-top:8px">Fewer workers = slower but lighter. Use 2–3 while gaming.</p>
+      </div>
+    </div>
+
+    <div data-page="results" hidden>
+      <div class="panel">
+        <h2>Fit runs</h2>
+        <p class="hint">Scores: lower is better (0 = the simulation looks exactly like the video). <b>Held out</b> is the honest number: clips the fit never saw.
+          Runs live in <code>runs/fits</code> (scratch). Press <b>Keep</b> to save a result to <code>twin/params</code>, which belongs in git.</p>
+        <div id="fit-list"></div>
+      </div>
+    </div>
+
+    <div data-page="params" hidden>
+      <div class="panel">
+        <h2>Parameter files</h2>
+        <p class="hint"><code>twin/fitcore.json</code> is the default every tool uses. Making another file the default backs the old one up to <code>twin/params</code> first.</p>
+        <div id="param-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="panel">
+      <div class="row space"><h2>Jobs</h2><span class="chip" id="job-count"></span></div>
+      <p class="hint">Jobs keep running if you close this page or the server.</p>
+      <div id="jobs"></div>
+    </div>
+  </aside>
+</main>
+
+<dialog id="log-dlg"><div class="hd"><b id="log-title"></b><button class="btn small" onclick="closeLog()">Close</button></div><pre id="log-pre"></pre></dialog>
+<dialog id="keep-dlg">
+  <div class="hd"><b>Keep this fit</b><button class="btn small" onclick="document.getElementById('keep-dlg').close()">Cancel</button></div>
+  <form method="dialog" id="keep-form">
+    <label class="f">Name (saved as twin/params/&lt;name&gt;.params.json) <input id="keep-name" required pattern="[A-Za-z0-9_-]+"></label>
+    <label class="f">Note (optional: what is special about it) <input id="keep-note"></label>
+    <div class="row"><button class="btn primary" value="ok">Keep</button></div>
+  </form>
+</dialog>
+<div id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+let S = null, scene = localStorage.scene || null, tab = location.hash.slice(1) || localStorage.tab || "clips";
+let selected = new Set(), picks = {};   // picks[scene][clip] = "fit" | "hold"
+let openFits = new Set(), logJob = null, logTimer = null, namesInit = null;
+
+function toast(msg, bad) {
+  const t = $("#toast"); t.textContent = msg; t.style.background = bad ? "var(--bad)" : ""; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), bad ? 6000 : 3000);
+}
+async function api(path, body) {
+  const r = await fetch("/api/" + path, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const d = await r.json().catch(() => ({error: "bad response"}));
+  if (!r.ok) throw new Error(d.error || r.statusText);
+  return d;
+}
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+function dur(s) {
+  if (s == null) return "";
+  s = Math.round(s); if (s < 60) return s + " s";
+  const m = Math.round(s / 60); if (m < 60) return m + " min";
+  return Math.floor(m / 60) + " h " + (m % 60) + " min";
+}
+const when = t => new Date(t * 1000).toLocaleString([], {day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"});
+const f3 = x => x == null ? "–" : (+x).toFixed(3);
+const pct = x => x == null ? "–" : (100 * x).toFixed(1) + "%";
+
+// ---------------------------------------------------------------- tabs and scenes
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { tab = localStorage.tab = b.dataset.tab; render(); });
+const cur = () => S.scenes.find(s => s.scene === scene) || S.scenes[0];
+
+function renderScenes() {
+  $("#scenes").innerHTML = S.scenes.map(s => {
+    const n = s.clips.length, t = s.clips.filter(c => c.tracked).length;
+    return `<button class="scene ${s.scene === cur().scene ? "on" : ""}" data-s="${esc(s.scene)}">${esc(s.scene)}
+      <small>${t} of ${n} clips tracked${s.tracking ? " · tracking now" : ""}${s.can_fit ? "" : " · no lane graph"}</small></button>`;
+  }).join("");
+  document.querySelectorAll(".scene").forEach(b => b.onclick = () => { scene = localStorage.scene = b.dataset.s; selected.clear(); render(); });
+  document.querySelectorAll(".scene-name").forEach(e => e.textContent = cur().scene);
+}
+
+// ---------------------------------------------------------------- page 1: clips
+function trackingNow(sc) {
+  const j = S.jobs.find(j => j.kind === "track" && j.status === "running" && j.scene === sc.scene);
+  return j ? (j.progress.current || {}).clip : null;
+}
+function renderClips() {
+  const sc = cur(), now = trackingNow(sc);
+  $("#tracks-dir").textContent = sc.tracks_dir;
+  const t = sc.clips.filter(c => c.tracked).length;
+  $("#clip-count").textContent = `${t} of ${sc.clips.length} tracked`;
+  $("#clip-grid").innerHTML = sc.clips.length ? sc.clips.map(c => {
+    const cls = c.name === now ? "now" : c.tracked ? "tracked" : selected.has(c.name) ? "sel" : "";
+    const st = c.name === now ? "tracking…" : c.tracked ? "✓ tracked" : "not tracked";
+    return `<div class="clip ${cls}" data-c="${esc(c.name)}" title="${esc(c.name)}">${esc(c.label)}<div class="st">${st}</div></div>`;
+  }).join("") : `<div class="empty">No clips: put the videos in data/${esc(sc.scene)}-YYYYMMDD/seg-*.mp4</div>`;
+  document.querySelectorAll("#clip-grid .clip").forEach(e => e.onclick = () => {
+    const c = sc.clips.find(c => c.name === e.dataset.c); if (c.tracked) return;
+    selected.has(c.name) ? selected.delete(c.name) : selected.add(c.name); renderClips();
+  });
+  const untracked = sc.clips.filter(c => !c.tracked).length;
+  $("#track-all").disabled = sc.tracking || !untracked;
+  $("#track-all").textContent = sc.tracking ? "Tracking…" : `Track all untracked (${untracked})`;
+  $("#track-sel").disabled = sc.tracking || !selected.size;
+  $("#track-sel").textContent = `Track selected (${selected.size})`;
+}
+$("#track-all").onclick = () => track([]);
+$("#track-sel").onclick = () => track([...selected]);
+$("#sel-none").onclick = () => { selected.clear(); renderClips(); };
+async function track(clips) {
+  try { await api("track", {scene: cur().scene, clips}); selected.clear(); toast("Tracking started"); refresh(); }
+  catch (e) { toast(e.message, true); }
+}
+
+// ---------------------------------------------------------------- page 2: fit
+function scenePicks() { const k = cur().scene; return picks[k] = picks[k] || JSON.parse(localStorage["picks-" + k] || "{}"); }
+function savePicks() { localStorage["picks-" + cur().scene] = JSON.stringify(scenePicks()); }
+function renderFit() {
+  const sc = cur(), p = scenePicks(), tracked = sc.clips.filter(c => c.tracked);
+  for (const k of Object.keys(p)) if (!tracked.some(c => c.name === k)) delete p[k];
+  let blocked = "";
+  if (!sc.can_fit) blocked = `This scene has no lane graph (${esc(sc.scene)}.lane-graph.json), so the simulator cannot run it. Only Ngọc Lâm can be fitted now.`;
+  else if (!S.system.build.built) blocked = "The simulator is not built yet: press Build at the top right.";
+  else if (!tracked.length) blocked = "No clip of this scene is tracked yet: track some on page 1 first.";
+  $("#fit-blocked").innerHTML = blocked ? `<div class="warn">${blocked}</div>` : (S.system.build.up_to_date ? "" :
+    `<div class="warn">The simulator code changed since the last build: press Build first, or the fit uses the old simulator.</div>`);
+  $("#fit-grid").innerHTML = sc.clips.map(c => {
+    const role = p[c.name]; const cls = !c.tracked ? "off" : role || "";
+    return `<div class="clip ${cls}" data-c="${esc(c.name)}" title="${esc(c.name)}">${esc(c.label)}
+      <div class="st">${c.tracked ? (role === "fit" ? "fit" : role === "hold" ? "held out" : "not used") : "not tracked"}</div>
+      ${role ? `<span class="tag">${role === "fit" ? "FIT" : "HOLD"}</span>` : ""}</div>`;
+  }).join("");
+  document.querySelectorAll("#fit-grid .clip").forEach(e => e.onclick = () => {
+    const c = sc.clips.find(c => c.name === e.dataset.c); if (!c.tracked) return;
+    p[c.name] = p[c.name] === "fit" ? "hold" : p[c.name] === "hold" ? undefined : "fit";
+    if (!p[c.name]) delete p[c.name]; savePicks(); renderFit();
+  });
+  const nf = Object.values(p).filter(v => v === "fit").length, nh = Object.values(p).filter(v => v === "hold").length;
+  $("#pick-count").textContent = `${nf} fit · ${nh} held out`;
+
+  const sel = $("#f-params"), prev = sel.value;
+  sel.innerHTML = S.params.map(f => `<option value="${esc(f.path)}">${esc(f.name)}${f.default ? " (default)" : ""}</option>`).join("");
+  if (prev && S.params.some(f => f.path === prev)) sel.value = prev;
+  const pf = S.params.find(f => f.path === sel.value) || S.params[0];
+  if (pf && namesInit !== pf.path) {
+    namesInit = pf.path;
+    $("#f-names").innerHTML = Object.keys(S.system.specs).map(n =>
+      `<label><input type="checkbox" value="${n}" ${n in pf.values ? "checked" : ""}>${n}</label>`).join("");
+  }
+  $("#f-workers").max = S.system.cpus;
+  const ok = !blocked && nf > 0;
+  $("#fit-start").disabled = $("#fit-quick").disabled = !ok;
+  $("#fit-eta").textContent = nf ? "about " + dur(estimate(nf, nh)) : "choose clips";
+}
+$("#f-params").onchange = () => renderFit();
+function estimate(nf, nh) {
+  // ~1.4 s of one CPU core per 3-minute clip simulation, measured on the 26 Nov 2026 fit (884 s, 8 workers)
+  const g = +$("#f-gens").value, pop = +$("#f-pop").value, w = Math.max(1, +$("#f-workers").value);
+  const sims = g * pop * nf * 2 + 8 * nf * 2 + 3 * nf * 2 + 3 * nh * 2;
+  return 40 + sims * 1.4 / w;
+}
+["#f-gens", "#f-pop", "#f-workers"].forEach(id => $(id).oninput = () => renderFit());
+function pickBy(fn) {
+  const sc = cur(), p = scenePicks(); for (const k of Object.keys(p)) delete p[k];
+  const t = sc.clips.filter(c => c.tracked); t.forEach((c, i) => { const r = fn(i, t.length); if (r) p[c.name] = r; });
+  savePicks(); renderFit();
+}
+$("#pick-split").onclick = () => pickBy((i, n) => i < Math.ceil(n / 2) ? "fit" : "hold");
+$("#pick-alt").onclick = () => pickBy(i => i % 2 ? "hold" : "fit");
+$("#pick-clear").onclick = () => pickBy(() => null);
+async function startFit(quick) {
+  const p = scenePicks();
+  const body = {scene: cur().scene, fit: Object.keys(p).filter(k => p[k] === "fit"), holdout: Object.keys(p).filter(k => p[k] === "hold"),
+    params: $("#f-params").value, generations: +$("#f-gens").value, popsize: +$("#f-pop").value, workers: +$("#f-workers").value,
+    crash_weight: +$("#f-crash").value, label: $("#f-label").value, quick,
+    names: [...document.querySelectorAll("#f-names input:checked")].map(i => i.value)};
+  if (!body.names.length) return toast("Tick at least one parameter to search", true);
+  try { await api("fit", body); toast(quick ? "Quick test started" : "Fit started: follow it on page 3"); tab = localStorage.tab = "results"; refresh(); }
+  catch (e) { toast(e.message, true); }
+}
+$("#fit-start").onclick = () => startFit(false);
+$("#fit-quick").onclick = () => startFit(true);
+
+// ---------------------------------------------------------------- page 3: results
+function chart(gens, total) {
+  if (!gens.length) return "";
+  const W = 520, H = 150, L = 40, B = 20, T = 8, R = 8;
+  const ys = gens.flatMap(g => [g.best, g.median]); let lo = Math.min(...ys), hi = Math.max(...ys);
+  if (hi - lo < 1e-6) { hi += .01; lo -= .01; }
+  const n = Math.max(total, gens.length, 2);
+  const x = i => L + (W - L - R) * i / (n - 1), y = v => T + (H - T - B) * (hi - v) / (hi - lo);
+  const line = (k, c, d) => `<polyline fill="none" stroke="${c}" stroke-width="2" ${d ? 'stroke-dasharray="4 3"' : ""} points="${gens.map((g, i) => x(i) + "," + y(g[k])).join(" ")}"/>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px">
+    <line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="var(--line)"/>
+    <text x="${L - 4}" y="${y(hi) + 4}" text-anchor="end">${hi.toFixed(3)}</text><text x="${L - 4}" y="${y(lo) + 4}" text-anchor="end">${lo.toFixed(3)}</text>
+    <text x="${L}" y="${H - 5}">gen 1</text><text x="${W - R}" y="${H - 5}" text-anchor="end">gen ${n}</text>
+    ${line("median", "var(--muted)", true)}${line("best_so_far", "var(--accent)")}
+    <text x="${W - R}" y="${T + 10}" text-anchor="end"><tspan fill="var(--accent)">━ best so far</tspan>  <tspan>╌ median of generation</tspan></text></svg>`;
+}
+function delta(a, b) {
+  if (a == null || b == null) return `<b>${f3(b ?? a)}</b>`;
+  const cls = b < a - 1e-4 ? "better" : b > a + 1e-4 ? "worse" : "";
+  return `${f3(a)} → <b class="${cls}">${f3(b)}</b>`;
+}
+function paramRows(report) {
+  return Object.entries(report.parameters || {}).map(([n, p]) => {
+    const [lo, hi] = p.bounds, spec = S.system.specs[n] || {log: true};
+    const u = v => spec.log ? Math.log(v / lo) / Math.log(hi / lo) : (v - lo) / (hi - lo), pos = v => Math.min(100, Math.max(0, 100 * u(v)));
+    const edge = pos(p.fitted) < 3 ? "at lower limit" : pos(p.fitted) > 97 ? "at upper limit" : "";
+    return `<tr><td>${n}</td><td class="num">${p.start}</td><td class="num"><b>${p.fitted}</b></td>
+      <td><div class="range" title="range ${lo} – ${hi}${spec.log ? " (log scale)" : ""}"><i class="s" style="left:${pos(p.start)}%"></i><i class="f" style="left:${pos(p.fitted)}%"></i></div></td>
+      <td class="num">${lo} – ${hi}</td><td class="edge">${edge}</td></tr>`;
+  }).join("");
+}
+function renderResults() {
+  const list = S.fits;
+  if (!list.length) { $("#fit-list").innerHTML = `<div class="empty">No fit runs yet. Start one on page 2.</div>`; return; }
+  $("#fit-list").innerHTML = list.map(f => {
+    const r = f.report, s = f.settings || {}, j = f.job, running = j && j.status === "running";
+    const pr = j ? j.progress : {};
+    let head = `<div class="row space"><div><b>${esc(f.name)}</b> <span class="chip">${running ? '<span class="dot run"></span>running' :
+      r ? '<span class="dot ok"></span>finished' : `<span class="dot bad"></span>${esc(f.status)}`}</span>
+      ${f.kept_as.length ? `<span class="chip">kept as ${f.kept_as.map(esc).join(", ")}</span>` : ""}
+      ${s.quick ? '<span class="chip">quick test</span>' : ""}</div>
+      <span class="m" style="color:var(--muted);font-size:12px">${(s.fit || []).length} fit · ${(s.holdout || []).length} held out · ${s.generations || "?"}×${s.popsize || "?"} · crash weight ${s.crash_weight ?? "?"}</span></div>`;
+    let kpis = "";
+    if (r && r.after) {
+      const b = r.before, a = r.after;
+      kpis = `<div class="kpis">
+        <div class="kpi"><small>Held-out score</small>${b.holdout ? delta(b.holdout.score, a.holdout.score) : "–"}</div>
+        <div class="kpi"><small>Fit-clips score</small>${delta(b.fit.score, a.fit.score)}</div>
+        <div class="kpi"><small>Objective (score + penalties), held out</small>${b.holdout ? delta(b.holdout.objective, a.holdout.objective) : "–"}</div>
+        <div class="kpi"><small>Crashed / off road</small>${pct(b.fit.crash_share)} → <b>${pct(a.fit.crash_share)}</b></div>
+        <div class="kpi"><small>Never got in</small>${pct(b.fit.waiting_share)} → <b>${pct(a.fit.waiting_share)}</b></div>
+        <div class="kpi"><small>Kept</small><b>${esc(r.selection ? r.selection.taken : "start")}</b></div></div>`;
+    } else if (running) {
+      kpis = `<div class="bar"><div style="width:${100 * (pr.fraction || 0)}%"></div></div>
+        <div style="color:var(--muted);font-size:12.5px">${esc(pr.stage || "")}${pr.eta_s ? " · about " + dur(pr.eta_s) + " left" : ""}</div>`;
+    } else if (!r) kpis = `<div class="err" style="font-size:13px;margin-top:6px">No result. ${j ? "Open the log to see why." : ""}</div>`;
+    const gens = (r && r.history) ? r.history.map((h, i, a) => ({...h, best_so_far: Math.min(...a.slice(0, i + 1).map(x => x.best))})) : pr.generations || [];
+    const body = `${chart(gens, s.generations || gens.length)}
+      ${r && r.parameters ? `<h3>Parameters</h3><table><tr><th>name</th><th class="num">start</th><th class="num">fitted</th><th>where in the allowed range <span style="font-weight:400">(grey start, blue fitted)</span></th><th class="num">range</th><th></th></tr>${paramRows(r)}</table>` : ""}
+      ${r && r.after ? `<h3>Score parts (fit clips, lower is better)</h3><table><tr><th>part</th><th class="num">start</th><th class="num">fitted</th></tr>
+        ${Object.keys(r.after.fit.parts).map(k => `<tr><td>${k}</td><td class="num">${f3(r.before.fit.parts[k])}</td><td class="num">${f3(r.after.fit.parts[k])}</td></tr>`).join("")}</table>` : ""}
+      <h3>Clips</h3><div style="font-size:12.5px;color:var(--muted)">Fit: ${(s.fit || []).map(esc).join(", ")}<br>Held out: ${(s.holdout || []).map(esc).join(", ") || "none"}<br>Started from ${esc(s.params || "")}</div>
+      <div class="row" style="margin-top:12px">
+        ${r ? `<button class="btn primary" onclick="keepFit('${esc(f.name)}')">Keep…</button>` : ""}
+        ${j ? `<button class="btn" onclick="openLog('${esc(j.id)}')">Log</button>` : ""}
+        ${running ? `<button class="btn danger" onclick="stopJob('${esc(j.id)}')">Stop</button>` : `<button class="btn danger" onclick="deleteFit('${esc(f.name)}')">Delete run</button>`}
+      </div>`;
+    return `<details class="fitcard" data-f="${esc(f.name)}" ${openFits.has(f.name) || running ? "open" : ""}><summary>${head}${kpis}</summary>${body}</details>`;
+  }).join("");
+  document.querySelectorAll(".fitcard").forEach(d => d.ontoggle = () => d.open ? openFits.add(d.dataset.f) : openFits.delete(d.dataset.f));
+}
+let keepTarget = null;
+function keepFit(name) {
+  keepTarget = name; $("#keep-name").value = name.replace(/^\d{8}-\d{4}-/, ""); $("#keep-note").value = "";
+  $("#keep-dlg").showModal();
+}
+$("#keep-form").onsubmit = async e => {
+  try { const r = await api(`fits/${encodeURIComponent(keepTarget)}/keep`, {label: $("#keep-name").value, note: $("#keep-note").value});
+    toast("Saved " + r.kept); refresh(); } catch (err) { toast(err.message, true); }
+};
+async function deleteFit(name) {
+  if (!confirm(`Delete the run ${name}? Files you kept in twin/params stay.`)) return;
+  try { await api(`fits/${encodeURIComponent(name)}/delete`, {}); refresh(); } catch (e) { toast(e.message, true); }
+}
+
+// ---------------------------------------------------------------- page 4: parameters
+function renderParams() {
+  const names = Object.keys(S.system.specs).filter(n => S.params.some(f => n in f.values));
+  $("#param-list").innerHTML = `<div style="overflow-x:auto"><table><tr><th>file</th>${names.map(n => `<th class="num">${n}</th>`).join("")}<th></th></tr>
+    ${S.params.map(f => `<tr><td><b>${esc(f.name)}</b>${f.default ? ' <span class="chip">default</span>' : ""}<div style="color:var(--muted);font-size:11.5px">${when(f.modified)}${f.note ? " · " + esc(f.note) : ""}</div></td>
+      ${names.map(n => `<td class="num">${n in f.values ? (+f.values[n]).toPrecision(3) : "–"}</td>`).join("")}
+      <td>${f.default ? "" : `<button class="btn small" onclick="makeDefault('${esc(f.path)}')">Make default</button>`}</td></tr>`).join("")}</table></div>`;
+}
+async function makeDefault(path) {
+  if (!confirm(`Make ${path} the default (twin/fitcore.json)? The current default is backed up to twin/params first.`)) return;
+  try { const r = await api("default", {path}); toast("Default replaced; old one saved as " + r.backup); refresh(); } catch (e) { toast(e.message, true); }
+}
+
+// ---------------------------------------------------------------- jobs, system
+function renderJobs() {
+  const running = S.jobs.filter(j => j.status === "running");
+  $("#job-count").textContent = running.length ? running.length + " running" : "idle";
+  const shown = S.jobs.slice(0, 12);
+  $("#jobs").innerHTML = shown.length ? shown.map(j => {
+    const p = j.progress || {}, dot = {running: "run", done: "ok", failed: "bad", stopped: ""}[j.status] || "";
+    let detail = "";
+    if (j.kind === "track") {
+      const c = p.current;
+      detail = `${p.done || 0} of ${p.todo ?? "?"} clips${p.failed && p.failed.length ? ` · <span class="err">${p.failed.length} failed</span>` : ""}`
+        + (c && j.status === "running" ? `<br>now ${esc(c.clip.replace(/^.*?-(seg-\d+).*$/, "$1"))}: ${Math.round(c.seconds)}${c.duration ? " / " + Math.round(c.duration) : ""} s of video` : "");
+    } else if (j.kind === "fit") detail = esc(p.stage || "");
+    return `<div class="job"><div class="row space"><span class="t"><span class="dot ${dot}"></span> ${esc(j.title)}</span></div>
+      ${j.status === "running" && p.fraction != null ? `<div class="bar"><div style="width:${100 * p.fraction}%"></div></div>` : ""}
+      <div class="m">${detail}${detail ? "<br>" : ""}${j.status} · started ${when(j.started)} · ${dur(j.elapsed)}${p.eta_s && j.status === "running" ? " · about " + dur(p.eta_s) + " left" : ""}</div>
+      <div class="row" style="margin-top:5px"><button class="btn small" onclick="openLog('${esc(j.id)}')">Log</button>
+      ${j.status === "running" ? `<button class="btn small danger" onclick="stopJob('${esc(j.id)}')">Stop</button>` : ""}</div></div>`;
+  }).join("") : `<div class="empty">Nothing has run yet.</div>`;
+}
+async function stopJob(id) {
+  if (!confirm("Stop this job? Tracking keeps the clips it finished; a stopped fit has no result.")) return;
+  try { await api(`jobs/${id}/stop`, {}); toast("Stopped"); refresh(); } catch (e) { toast(e.message, true); }
+}
+async function openLog(id) {
+  logJob = id; const j = S.jobs.find(j => j.id === id); $("#log-title").textContent = j ? j.title : id;
+  $("#log-dlg").showModal(); await loadLog(); clearInterval(logTimer); logTimer = setInterval(loadLog, 2000);
+}
+async function loadLog() {
+  const pre = $("#log-pre"), atEnd = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 30;
+  pre.textContent = await (await fetch(`/api/jobs/${logJob}/log`)).text() || "(empty so far)";
+  if (atEnd) pre.scrollTop = pre.scrollHeight;
+}
+function closeLog() { clearInterval(logTimer); $("#log-dlg").close(); }
+$("#log-dlg").addEventListener("close", () => clearInterval(logTimer));
+
+function renderSys() {
+  const b = S.system.build;
+  $("#sys").innerHTML = `<span class="row">
+    <span class="chip"><span class="dot ${b.building ? "run" : b.up_to_date ? "ok" : "bad"}"></span>simulator ${b.building ? "building…" : !b.built ? "not built" : b.up_to_date ? "built" : "out of date"}</span>
+    ${!b.building && !b.up_to_date ? `<button class="btn small" onclick="build()">Build</button>` : ""}
+    <span class="chip">${S.system.disk_free_gb} GB free</span></span>`;
+}
+async function build() { try { await api("build", {}); toast("Building"); refresh(); } catch (e) { toast(e.message, true); } }
+
+function render() {
+  if (!S) return;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  document.querySelectorAll("[data-page]").forEach(p => p.hidden = p.dataset.page !== tab);
+  $("#scenes").hidden = tab === "results" || tab === "params";
+  renderSys(); renderJobs(); renderScenes();
+  if (tab === "clips") renderClips();
+  if (tab === "fit") renderFit();
+  if (tab === "results") renderResults();
+  if (tab === "params") renderParams();
+}
+async function refresh() {
+  try { S = await api("state"); if (!S.scenes.some(s => s.scene === scene)) scene = (S.scenes.find(s => s.can_fit) || S.scenes[0] || {}).scene; render(); }
+  catch (e) { $("#sys").innerHTML = `<span class="chip"><span class="dot bad"></span>server not running</span>`; }
+}
+refresh(); setInterval(() => { if (!document.querySelector("dialog[open]#keep-dlg") && !document.activeElement.matches("input, select")) refresh(); }, 2500);
+</script>
+</body>
+</html>

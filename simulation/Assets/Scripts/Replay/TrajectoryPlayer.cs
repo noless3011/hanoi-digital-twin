@@ -4,7 +4,7 @@ using System.IO;
 using UnityEngine;
 
 /// <summary>
-/// Plays back a vehicle-trajectories JSON: simulation output from the Python core (twin/) or video tracks.
+/// Plays back a vehicle-trajectories JSON: simulation output from the C++ simulator (twin/, --trajectories) or video tracks.
 /// Unity does not simulate; it only shows where each vehicle was at each time.
 /// world_position is Unity x, y, z metres. Heading comes from the file when present, otherwise from motion.
 /// </summary>

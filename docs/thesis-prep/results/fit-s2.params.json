@@ -1,0 +1,149 @@
+{
+ "schema": "twin-params",
+ "version": 2,
+ "model": "choice-core",
+ "values": {
+  "v0": 7.901278,
+  "v0_seen": 0.944315,
+  "a": 1.52884,
+  "b": 3.318036,
+  "T": 0.270625,
+  "s0": 1.323442,
+  "clat": 0.509032,
+  "w_pos": 0.015719,
+  "tau": 1.318529,
+  "w_risk": 0.636392
+ },
+ "ratios": {
+  "motorcycle": {},
+  "bicycle": {
+   "v0": 0.5,
+   "a": 0.6,
+   "vlat": 0.7
+  },
+  "car": {
+   "v0": 0.95,
+   "a": 0.8,
+   "T": 1.4,
+   "s0": 2.0,
+   "clat": 1.6,
+   "vlat": 0.6
+  },
+  "van": {
+   "v0": 0.9,
+   "a": 0.7,
+   "T": 1.5,
+   "s0": 2.0,
+   "clat": 1.6,
+   "vlat": 0.55
+  },
+  "truck": {
+   "v0": 0.8,
+   "a": 0.55,
+   "T": 1.8,
+   "s0": 2.5,
+   "clat": 2.0,
+   "vlat": 0.45
+  },
+  "bus": {
+   "v0": 0.8,
+   "a": 0.55,
+   "T": 1.8,
+   "s0": 2.5,
+   "clat": 2.0,
+   "vlat": 0.45
+  }
+ },
+ "specs": [
+  [
+   "v0",
+   8.0,
+   3.0,
+   14.0,
+   true,
+   1,
+   "desired speed on a free road (m/s)"
+  ],
+  [
+   "v0_seen",
+   1.1,
+   0.7,
+   1.6,
+   true,
+   1,
+   "desired speed as a multiple of the speed a vehicle was seen at on video (Arrival.v_seen); v0 and v0_spread are for vehicles without one"
+  ],
+  [
+   "a",
+   1.8,
+   0.5,
+   4.0,
+   true,
+   1,
+   "acceleration when pulling away (m/s2)"
+  ],
+  [
+   "b",
+   2.5,
+   1.0,
+   5.0,
+   true,
+   2,
+   "comfortable braking (m/s2)"
+  ],
+  [
+   "T",
+   0.8,
+   0.1,
+   2.5,
+   true,
+   2,
+   "time gap wanted to whatever is ahead (s)"
+  ],
+  [
+   "s0",
+   0.8,
+   0.2,
+   3.0,
+   true,
+   2,
+   "gap wanted at standstill (m)"
+  ],
+  [
+   "clat",
+   0.3,
+   0.05,
+   1.5,
+   true,
+   3,
+   "sideways clearance wanted when passing (m)"
+  ],
+  [
+   "w_pos",
+   0.05,
+   0.005,
+   2.0,
+   true,
+   3,
+   "pull back to the driver's own position across the road (cost per m2)"
+  ],
+  [
+   "tau",
+   2.0,
+   0.8,
+   3.5,
+   false,
+   4,
+   "how far ahead the driver predicts (s)"
+  ],
+  [
+   "w_risk",
+   3.0,
+   0.3,
+   30.0,
+   true,
+   4,
+   "weight of closeness to others against making progress"
+  ]
+ ]
+}

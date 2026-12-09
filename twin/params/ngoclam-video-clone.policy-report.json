@@ -1,0 +1,381 @@
+{
+ "what": "neural drivers cloned from Ngoc Lam video (traffic_ppo --video-clone twin/clone.json), 27 Nov 2026",
+ "use": "traffic_ppo --driver neural --nn-load twin/params/ngoclam-video-clone.policy.bin",
+ "config": {
+  "street": "street.json",
+  "vehicles": "vehicles.json",
+  "demand": [
+   "../runs/clone/clips/*-seg-000*.demand.json",
+   "../runs/clone/clips/*-seg-001*.demand.json",
+   "../runs/clone/clips/*-seg-0020-*.demand.json",
+   "../runs/clone/clips/*-seg-0029-*.demand.json",
+   "../runs/clone/clips/*-seg-003*.demand.json",
+   "../runs/clone/clips/*-seg-004*.demand.json"
+  ],
+  "evalDemand": [
+   "../runs/clone/clips/*-seg-0021-*.demand.json",
+   "../runs/clone/clips/*-seg-0022-*.demand.json",
+   "../runs/clone/clips/*-seg-0023-*.demand.json",
+   "../runs/clone/clips/*-seg-0024-*.demand.json",
+   "../runs/clone/clips/*-seg-0025-*.demand.json",
+   "../runs/clone/clips/*-seg-0026-*.demand.json",
+   "../runs/clone/clips/*-seg-0027-*.demand.json",
+   "../runs/clone/clips/*-seg-0028-*.demand.json"
+  ],
+  "output": "../runs/clone/ngoclam",
+  "init": null,
+  "seed": 1,
+  "network": {
+   "hidden": [
+    64,
+    64
+   ],
+   "lstm": 0
+  },
+  "teacher": {
+   "maxLead": 3.0,
+   "gapTime": 1.5,
+   "speedTau": 0.6,
+   "lookTime": 0.8,
+   "minLook": 2.5,
+   "accelWindow": 0.4
+  },
+  "dropBeforeFailure": 2.0,
+  "overtime": 15.0,
+  "samplesPerType": 400000,
+  "clone": {
+   "epochs": 30,
+   "learningRate": 0.001,
+   "minibatchSize": 512,
+   "validation": 0.1,
+   "patience": 5,
+   "logStd": [
+    -1.6,
+    -2.3
+   ]
+  },
+  "dagger": {
+   "rounds": 6,
+   "samplesPerType": 300000,
+   "beta": [
+    0.5,
+    0.2,
+    0.0
+   ]
+  }
+ },
+ "taken_round": 6,
+ "rounds_on_heldout": [
+  {
+   "round": "0",
+   "type": "car",
+   "driven": "302",
+   "exits": "152",
+   "crashes": "124",
+   "at_fault": "94",
+   "off_road": "26",
+   "timeouts": "0",
+   "distance_m": "3.28859"
+  },
+  {
+   "round": "0",
+   "type": "motorcycle",
+   "driven": "1881",
+   "exits": "951",
+   "crashes": "604",
+   "at_fault": "505",
+   "off_road": "312",
+   "timeouts": "14",
+   "distance_m": "2.76584"
+  },
+  {
+   "round": "0",
+   "type": "bus",
+   "driven": "1",
+   "exits": "0",
+   "crashes": "1",
+   "at_fault": "0",
+   "off_road": "0",
+   "timeouts": "0",
+   "distance_m": "0.901247"
+  },
+  {
+   "round": "1",
+   "type": "car",
+   "driven": "300",
+   "exits": "212",
+   "crashes": "47",
+   "at_fault": "39",
+   "off_road": "40",
+   "timeouts": "1",
+   "distance_m": "3.03427"
+  },
+  {
+   "round": "1",
+   "type": "motorcycle",
+   "driven": "1882",
+   "exits": "793",
+   "crashes": "351",
+   "at_fault": "280",
+   "off_road": "734",
+   "timeouts": "4",
+   "distance_m": "2.00336"
+  },
+  {
+   "round": "1",
+   "type": "bus",
+   "driven": "1",
+   "exits": "0",
+   "crashes": "0",
+   "at_fault": "0",
+   "off_road": "1",
+   "timeouts": "0",
+   "distance_m": "6.20702"
+  },
+  {
+   "round": "2",
+   "type": "car",
+   "driven": "301",
+   "exits": "221",
+   "crashes": "66",
+   "at_fault": "38",
+   "off_road": "10",
+   "timeouts": "4",
+   "distance_m": "3.13503"
+  },
+  {
+   "round": "2",
+   "type": "motorcycle",
+   "driven": "1871",
+   "exits": "1529",
+   "crashes": "280",
+   "at_fault": "210",
+   "off_road": "58",
+   "timeouts": "4",
+   "distance_m": "2.52724"
+  },
+  {
+   "round": "2",
+   "type": "bus",
+   "driven": "1",
+   "exits": "0",
+   "crashes": "1",
+   "at_fault": "1",
+   "off_road": "0",
+   "timeouts": "0",
+   "distance_m": "0.131556"
+  },
+  {
+   "round": "3",
+   "type": "car",
+   "driven": "299",
+   "exits": "224",
+   "crashes": "72",
+   "at_fault": "62",
+   "off_road": "2",
+   "timeouts": "1",
+   "distance_m": "3.51876"
+  },
+  {
+   "round": "3",
+   "type": "motorcycle",
+   "driven": "1871",
+   "exits": "1268",
+   "crashes": "495",
+   "at_fault": "407",
+   "off_road": "104",
+   "timeouts": "4",
+   "distance_m": "2.73058"
+  },
+  {
+   "round": "3",
+   "type": "bus",
+   "driven": "1",
+   "exits": "0",
+   "crashes": "1",
+   "at_fault": "1",
+   "off_road": "0",
+   "timeouts": "0",
+   "distance_m": "0.56216"
+  },
+  {
+   "round": "4",
+   "type": "car",
+   "driven": "301",
+   "exits": "256",
+   "crashes": "43",
+   "at_fault": "31",
+   "off_road": "2",
+   "timeouts": "0",
+   "distance_m": "3.12488"
+  },
+  {
+   "round": "4",
+   "type": "motorcycle",
+   "driven": "1866",
+   "exits": "1543",
+   "crashes": "281",
+   "at_fault": "212",
+   "off_road": "42",
+   "timeouts": "0",
+   "distance_m": "2.30017"
+  },
+  {
+   "round": "4",
+   "type": "bus",
+   "driven": "1",
+   "exits": "0",
+   "crashes": "1",
+   "at_fault": "1",
+   "off_road": "0",
+   "timeouts": "0",
+   "distance_m": "0.120459"
+  },
+  {
+   "round": "5",
+   "type": "car",
+   "driven": "303",
+   "exits": "241",
+   "crashes": "54",
+   "at_fault": "36",
+   "off_road": "8",
+   "timeouts": "0",
+   "distance_m": "3.19183"
+  },
+  {
+   "round": "5",
+   "type": "motorcycle",
+   "driven": "1876",
+   "exits": "1519",
+   "crashes": "298",
+   "at_fault": "236",
+   "off_road": "59",
+   "timeouts": "0",
+   "distance_m": "2.16382"
+  },
+  {
+   "round": "5",
+   "type": "bus",
+   "driven": "1",
+   "exits": "0",
+   "crashes": "1",
+   "at_fault": "1",
+   "off_road": "0",
+   "timeouts": "0",
+   "distance_m": "0.582005"
+  },
+  {
+   "round": "6",
+   "type": "car",
+   "driven": "300",
+   "exits": "239",
+   "crashes": "55",
+   "at_fault": "38",
+   "off_road": "6",
+   "timeouts": "0",
+   "distance_m": "3.16943"
+  },
+  {
+   "round": "6",
+   "type": "motorcycle",
+   "driven": "1868",
+   "exits": "1593",
+   "crashes": "248",
+   "at_fault": "190",
+   "off_road": "27",
+   "timeouts": "0",
+   "distance_m": "2.12596"
+  },
+  {
+   "round": "6",
+   "type": "bus",
+   "driven": "1",
+   "exits": "0",
+   "crashes": "1",
+   "at_fault": "1",
+   "off_road": "0",
+   "timeouts": "0",
+   "distance_m": "0.560895"
+  }
+ ],
+ "score_heldout_0021_0028": {
+  "clips": [
+   "ngoclam-20261117-seg-0021-144800",
+   "ngoclam-20261117-seg-0022-145100",
+   "ngoclam-20261117-seg-0023-145400",
+   "ngoclam-20261117-seg-0024-145700",
+   "ngoclam-20261117-seg-0025-145835",
+   "ngoclam-20261117-seg-0026-150135",
+   "ngoclam-20261117-seg-0027-150435",
+   "ngoclam-20261117-seg-0028-150735"
+  ],
+  "seeds": [
+   11,
+   12,
+   13
+  ],
+  "configs": {
+   "choice": {
+    "driver": [
+     "--params",
+     "D:\\ProgrammingProjects\\AI\\digital-twin\\twin\\fitcore.json"
+    ],
+    "objective": 0.2814,
+    "score": 0.2245,
+    "parts": {
+     "crossings": 0.2224,
+     "headways": 0.3469,
+     "motion": 0.2615,
+     "occupancy_map": 0.1664,
+     "occupancy_time": 0.2429,
+     "spacing": 0.167
+    },
+    "crash_share": 0.042,
+    "waiting_share": 0.0359,
+    "exited_share": 0.9012,
+    "per_clip": {
+     "ngoclam-20261117-seg-0021-144800": 0.1516,
+     "ngoclam-20261117-seg-0022-145100": 0.3253,
+     "ngoclam-20261117-seg-0023-145400": 0.2536,
+     "ngoclam-20261117-seg-0024-145700": 0.1882,
+     "ngoclam-20261117-seg-0025-145835": 0.2445,
+     "ngoclam-20261117-seg-0026-150135": 0.1625,
+     "ngoclam-20261117-seg-0027-150435": 0.2235,
+     "ngoclam-20261117-seg-0028-150735": 0.2468
+    }
+   },
+   "video_clone": {
+    "driver": [
+     "--driver",
+     "neural",
+     "--nn-load",
+     "D:\\ProgrammingProjects\\AI\\digital-twin\\twin\\params\\ngoclam-video-clone.policy.bin"
+    ],
+    "objective": 0.2473,
+    "score": 0.1551,
+    "parts": {
+     "crossings": 0.2217,
+     "headways": 0.3194,
+     "motion": 0.2094,
+     "occupancy_map": 0.0798,
+     "occupancy_time": 0.1516,
+     "spacing": 0.0643
+    },
+    "crash_share": 0.1515,
+    "waiting_share": 0.0164,
+    "exited_share": 0.842,
+    "per_clip": {
+     "ngoclam-20261117-seg-0021-144800": 0.145,
+     "ngoclam-20261117-seg-0022-145100": 0.1526,
+     "ngoclam-20261117-seg-0023-145400": 0.158,
+     "ngoclam-20261117-seg-0024-145700": 0.1801,
+     "ngoclam-20261117-seg-0025-145835": 0.1671,
+     "ngoclam-20261117-seg-0026-150135": 0.1512,
+     "ngoclam-20261117-seg-0027-150435": 0.1254,
+     "ngoclam-20261117-seg-0028-150735": 0.1616
+    }
+   }
+  },
+  "wall_s": 55.0
+ }
+}

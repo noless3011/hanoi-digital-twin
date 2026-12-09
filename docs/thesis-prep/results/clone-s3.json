@@ -1,0 +1,84 @@
+{
+ "config": {
+  "street": "D:\\ProgrammingProjects\\AI\\digital-twin\\twin\\street.json",
+  "vehicles": "D:\\ProgrammingProjects\\AI\\digital-twin\\twin\\vehicles.json",
+  "init": null,
+  "network": {
+   "hidden": [
+    64,
+    64
+   ],
+   "lstm": 0
+  },
+  "teacher": {
+   "maxLead": 3.0,
+   "gapTime": 1.5,
+   "speedTau": 0.6,
+   "lookTime": 0.8,
+   "minLook": 2.5,
+   "accelWindow": 0.4
+  },
+  "dropBeforeFailure": 2.0,
+  "overtime": 15.0,
+  "samplesPerType": 400000,
+  "clone": {
+   "epochs": 30,
+   "learningRate": 0.001,
+   "minibatchSize": 512,
+   "validation": 0.1,
+   "patience": 5,
+   "logStd": [
+    -1.6,
+    -2.3
+   ]
+  },
+  "dagger": {
+   "rounds": 6,
+   "samplesPerType": 300000,
+   "beta": [
+    0.5,
+    0.2,
+    0.0
+   ]
+  },
+  "demand": [
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0001-134800.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0002-135100.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0003-135400.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0004-135700.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0005-140000.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0006-140300.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0007-140600.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0008-140900.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0009-141200.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0010-141500.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0011-141800.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0012-142100.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0013-142400.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0014-142700.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0015-143000.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0016-143300.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0017-143600.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0018-143900.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0019-144200.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0020-144500.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0021-144800.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0022-145100.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0023-145400.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0024-145700.demand.json"
+  ],
+  "evalDemand": [
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0025-145835.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0026-150135.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0027-150435.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0028-150735.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0029-151035.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0030-151335.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0031-151635.demand.json",
+   "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clips\\ngoclam-20261117-seg-0032-151935.demand.json"
+  ],
+  "output": "D:\\ProgrammingProjects\\AI\\digital-twin\\runs\\thesis\\clones\\clone-s3",
+  "seed": 3
+ },
+ "wall_s": 252.7
+}

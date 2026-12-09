@@ -32,7 +32,7 @@ try {
             Write-Warning 'YouTube requires Node.js >=22 or Deno >=2.3. Install one, then rerun setup.ps1.'
         }
     }
-    Write-Host 'Setup complete. Simulation runs in Python (twin/); Unity only plays results back.'
+    Write-Host 'Setup complete. Simulation is C++ (build with twin\build.bat); Unity only plays results back.'
     Write-Host 'Video adapter: .\feed\run.ps1 --source twin; tracking: .\perception\run_rfdetr.ps1'
 } finally {
     Pop-Location

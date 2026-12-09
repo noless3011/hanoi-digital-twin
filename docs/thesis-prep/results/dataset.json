@@ -1,0 +1,1039 @@
+[
+ {
+  "clip": "ngoclam-20261117-seg-0001-134800",
+  "duration_s": 180.95576666666668,
+  "raw_tracks": 736,
+  "stitched_tracks": 458,
+  "kinds": {
+   "motorcycle": 412,
+   "car": 3,
+   "van": 43
+  },
+  "median_track_s": 4.6000000000000085,
+  "noise_sd_m": 0.161,
+  "noise_by_distance": {
+   "10": 0.046,
+   "20": 0.088,
+   "30": 0.116,
+   "40": 0.185,
+   "50": 0.249,
+   "60": 0.29,
+   "70": 0.23
+  },
+  "off_layout_share": 0.4017467248908297,
+  "demand_tracks": 458,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0002-135100",
+  "duration_s": 179.93192222222223,
+  "raw_tracks": 690,
+  "stitched_tracks": 468,
+  "kinds": {
+   "van": 46,
+   "motorcycle": 418,
+   "car": 4
+  },
+  "median_track_s": 3.8999999999999986,
+  "noise_sd_m": 0.155,
+  "noise_by_distance": {
+   "10": 0.045,
+   "20": 0.071,
+   "30": 0.128,
+   "40": 0.19,
+   "50": 0.361,
+   "60": 0.258,
+   "70": 0.266
+  },
+  "off_layout_share": 0.3974358974358974,
+  "demand_tracks": 468,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0003-135400",
+  "duration_s": 179.93185555555556,
+  "raw_tracks": 799,
+  "stitched_tracks": 516,
+  "kinds": {
+   "car": 5,
+   "motorcycle": 460,
+   "van": 51
+  },
+  "median_track_s": 3.799999999999997,
+  "noise_sd_m": 0.167,
+  "noise_by_distance": {
+   "10": 0.041,
+   "20": 0.084,
+   "30": 0.142,
+   "40": 0.217,
+   "50": 0.418,
+   "60": 0.312,
+   "70": 0.384
+  },
+  "off_layout_share": 0.4069767441860465,
+  "demand_tracks": 516,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0004-135700",
+  "duration_s": 179.93193333333335,
+  "raw_tracks": 744,
+  "stitched_tracks": 479,
+  "kinds": {
+   "motorcycle": 423,
+   "van": 47,
+   "car": 8,
+   "bus": 1
+  },
+  "median_track_s": 3.799999999999997,
+  "noise_sd_m": 0.145,
+  "noise_by_distance": {
+   "10": 0.047,
+   "20": 0.074,
+   "30": 0.111,
+   "40": 0.204,
+   "50": 0.233,
+   "60": 0.279,
+   "70": 0.377
+  },
+  "off_layout_share": 0.40083507306889354,
+  "demand_tracks": 479,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0005-140000",
+  "duration_s": 179.93185555555556,
+  "raw_tracks": 602,
+  "stitched_tracks": 415,
+  "kinds": {
+   "van": 52,
+   "car": 5,
+   "motorcycle": 358
+  },
+  "median_track_s": 3.8999999999999986,
+  "noise_sd_m": 0.14,
+  "noise_by_distance": {
+   "10": 0.043,
+   "20": 0.068,
+   "30": 0.122,
+   "40": 0.209,
+   "50": 0.298,
+   "60": 0.343,
+   "70": 0.293
+  },
+  "off_layout_share": 0.41686746987951806,
+  "demand_tracks": 415,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0006-140300",
+  "duration_s": 179.9319111111111,
+  "raw_tracks": 584,
+  "stitched_tracks": 414,
+  "kinds": {
+   "car": 6,
+   "motorcycle": 353,
+   "van": 55
+  },
+  "median_track_s": 3.3999999999999844,
+  "noise_sd_m": 0.115,
+  "noise_by_distance": {
+   "10": 0.035,
+   "20": 0.065,
+   "30": 0.104,
+   "40": 0.204,
+   "50": 0.26,
+   "60": 0.371,
+   "70": 0.346
+  },
+  "off_layout_share": 0.35990338164251207,
+  "demand_tracks": 414,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0007-140600",
+  "duration_s": 179.93146666666667,
+  "raw_tracks": 777,
+  "stitched_tracks": 498,
+  "kinds": {
+   "car": 11,
+   "motorcycle": 428,
+   "van": 58,
+   "bus": 1
+  },
+  "median_track_s": 3.5999999999999996,
+  "noise_sd_m": 0.133,
+  "noise_by_distance": {
+   "10": 0.038,
+   "20": 0.089,
+   "30": 0.104,
+   "40": 0.195,
+   "50": 0.238,
+   "60": 0.393,
+   "70": 0.301
+  },
+  "off_layout_share": 0.43775100401606426,
+  "demand_tracks": 498,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0008-140900",
+  "duration_s": 179.93184444444444,
+  "raw_tracks": 788,
+  "stitched_tracks": 453,
+  "kinds": {
+   "car": 6,
+   "motorcycle": 401,
+   "van": 46
+  },
+  "median_track_s": 4.100000000000023,
+  "noise_sd_m": 0.139,
+  "noise_by_distance": {
+   "10": 0.035,
+   "20": 0.092,
+   "30": 0.109,
+   "40": 0.136,
+   "50": 0.264,
+   "60": 0.406,
+   "70": 0.346
+  },
+  "off_layout_share": 0.41721854304635764,
+  "demand_tracks": 453,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0009-141200",
+  "duration_s": 179.9322,
+  "raw_tracks": 603,
+  "stitched_tracks": 398,
+  "kinds": {
+   "car": 5,
+   "van": 59,
+   "motorcycle": 334
+  },
+  "median_track_s": 3.9499999999999993,
+  "noise_sd_m": 0.119,
+  "noise_by_distance": {
+   "10": 0.039,
+   "20": 0.074,
+   "30": 0.099,
+   "40": 0.172,
+   "50": 0.262,
+   "60": 0.333,
+   "70": 0.337
+  },
+  "off_layout_share": 0.3768844221105528,
+  "demand_tracks": 398,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0010-141500",
+  "duration_s": 179.99855555555555,
+  "raw_tracks": 615,
+  "stitched_tracks": 398,
+  "kinds": {
+   "car": 4,
+   "motorcycle": 347,
+   "van": 47
+  },
+  "median_track_s": 3.8,
+  "noise_sd_m": 0.134,
+  "noise_by_distance": {
+   "10": 0.037,
+   "20": 0.08,
+   "30": 0.117,
+   "40": 0.169,
+   "50": 0.278,
+   "60": 0.368,
+   "70": 0.349
+  },
+  "off_layout_share": 0.39949748743718594,
+  "demand_tracks": 398,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0011-141800",
+  "duration_s": 179.93184444444444,
+  "raw_tracks": 531,
+  "stitched_tracks": 380,
+  "kinds": {
+   "car": 6,
+   "motorcycle": 316,
+   "van": 58
+  },
+  "median_track_s": 3.6000000000000085,
+  "noise_sd_m": 0.129,
+  "noise_by_distance": {
+   "10": 0.039,
+   "20": 0.074,
+   "30": 0.116,
+   "40": 0.163,
+   "50": 0.28,
+   "60": 0.377,
+   "70": 0.343
+  },
+  "off_layout_share": 0.3263157894736842,
+  "demand_tracks": 380,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0012-142100",
+  "duration_s": 179.93183333333334,
+  "raw_tracks": 498,
+  "stitched_tracks": 372,
+  "kinds": {
+   "car": 4,
+   "motorcycle": 296,
+   "van": 72
+  },
+  "median_track_s": 3.599999999999997,
+  "noise_sd_m": 0.133,
+  "noise_by_distance": {
+   "10": 0.039,
+   "20": 0.066,
+   "30": 0.108,
+   "40": 0.16,
+   "50": 0.266,
+   "60": 0.352,
+   "70": 0.307
+  },
+  "off_layout_share": 0.3951612903225806,
+  "demand_tracks": 372,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0013-142400",
+  "duration_s": 179.93184444444444,
+  "raw_tracks": 618,
+  "stitched_tracks": 411,
+  "kinds": {
+   "motorcycle": 351,
+   "car": 1,
+   "van": 59
+  },
+  "median_track_s": 3.3999999999999915,
+  "noise_sd_m": 0.138,
+  "noise_by_distance": {
+   "10": 0.041,
+   "20": 0.089,
+   "30": 0.106,
+   "40": 0.175,
+   "50": 0.285,
+   "60": 0.368,
+   "70": 0.327
+  },
+  "off_layout_share": 0.40145985401459855,
+  "demand_tracks": 411,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0014-142700",
+  "duration_s": 179.93185555555556,
+  "raw_tracks": 593,
+  "stitched_tracks": 381,
+  "kinds": {
+   "car": 4,
+   "motorcycle": 345,
+   "van": 32
+  },
+  "median_track_s": 3.8999999999999986,
+  "noise_sd_m": 0.131,
+  "noise_by_distance": {
+   "10": 0.039,
+   "20": 0.095,
+   "30": 0.127,
+   "40": 0.157,
+   "50": 0.275,
+   "60": 0.449,
+   "70": 0.414
+  },
+  "off_layout_share": 0.3937007874015748,
+  "demand_tracks": 381,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0015-143000",
+  "duration_s": 179.93128888888887,
+  "raw_tracks": 690,
+  "stitched_tracks": 453,
+  "kinds": {
+   "motorcycle": 394,
+   "van": 54,
+   "car": 4,
+   "bus": 1
+  },
+  "median_track_s": 4.0,
+  "noise_sd_m": 0.148,
+  "noise_by_distance": {
+   "10": 0.046,
+   "20": 0.086,
+   "30": 0.126,
+   "40": 0.175,
+   "50": 0.288,
+   "60": 0.413,
+   "70": 0.506
+  },
+  "off_layout_share": 0.39072847682119205,
+  "demand_tracks": 453,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0016-143300",
+  "duration_s": 180.93122222222223,
+  "raw_tracks": 692,
+  "stitched_tracks": 439,
+  "kinds": {
+   "car": 13,
+   "motorcycle": 369,
+   "van": 55,
+   "bus": 2
+  },
+  "median_track_s": 4.3999999999999915,
+  "noise_sd_m": 0.152,
+  "noise_by_distance": {
+   "10": 0.048,
+   "20": 0.066,
+   "30": 0.119,
+   "40": 0.142,
+   "50": 0.254,
+   "60": 0.343,
+   "70": 0.362
+  },
+  "off_layout_share": 0.36674259681093396,
+  "demand_tracks": 439,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0017-143600",
+  "duration_s": 179.9317888888889,
+  "raw_tracks": 668,
+  "stitched_tracks": 452,
+  "kinds": {
+   "motorcycle": 390,
+   "van": 54,
+   "car": 7,
+   "bus": 1
+  },
+  "median_track_s": 3.8000000000000114,
+  "noise_sd_m": 0.142,
+  "noise_by_distance": {
+   "10": 0.04,
+   "20": 0.066,
+   "30": 0.121,
+   "40": 0.138,
+   "50": 0.371,
+   "60": 0.347,
+   "70": 0.345
+  },
+  "off_layout_share": 0.334070796460177,
+  "demand_tracks": 452,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0018-143900",
+  "duration_s": 179.93238888888888,
+  "raw_tracks": 649,
+  "stitched_tracks": 429,
+  "kinds": {
+   "car": 6,
+   "motorcycle": 382,
+   "van": 41
+  },
+  "median_track_s": 3.9000000000000057,
+  "noise_sd_m": 0.137,
+  "noise_by_distance": {
+   "10": 0.038,
+   "20": 0.059,
+   "30": 0.117,
+   "40": 0.178,
+   "50": 0.151,
+   "60": 0.265,
+   "70": 0.329
+  },
+  "off_layout_share": 0.41025641025641024,
+  "demand_tracks": 429,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0019-144200",
+  "duration_s": 179.99800000000002,
+  "raw_tracks": 682,
+  "stitched_tracks": 436,
+  "kinds": {
+   "motorcycle": 378,
+   "van": 53,
+   "car": 5
+  },
+  "median_track_s": 3.9000000000000057,
+  "noise_sd_m": 0.163,
+  "noise_by_distance": {
+   "10": 0.037,
+   "20": 0.05,
+   "30": 0.126,
+   "40": 0.2,
+   "50": 0.166,
+   "60": 0.397,
+   "70": 0.303
+  },
+  "off_layout_share": 0.4151376146788991,
+  "demand_tracks": 436,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0020-144500",
+  "duration_s": 179.93153333333333,
+  "raw_tracks": 740,
+  "stitched_tracks": 469,
+  "kinds": {
+   "car": 2,
+   "motorcycle": 423,
+   "van": 44
+  },
+  "median_track_s": 4.299999999999997,
+  "noise_sd_m": 0.151,
+  "noise_by_distance": {
+   "10": 0.047,
+   "20": 0.061,
+   "30": 0.111,
+   "40": 0.194,
+   "50": 0.213,
+   "60": 0.34,
+   "70": 0.289
+  },
+  "off_layout_share": 0.3752665245202559,
+  "demand_tracks": 469,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0021-144800",
+  "duration_s": 179.93153333333333,
+  "raw_tracks": 863,
+  "stitched_tracks": 523,
+  "kinds": {
+   "motorcycle": 464,
+   "van": 52,
+   "car": 7
+  },
+  "median_track_s": 4.399999999999999,
+  "noise_sd_m": 0.153,
+  "noise_by_distance": {
+   "10": 0.042,
+   "20": 0.07,
+   "30": 0.11,
+   "40": 0.183,
+   "50": 0.386,
+   "60": 0.409,
+   "70": 0.318
+  },
+  "off_layout_share": 0.4435946462715105,
+  "demand_tracks": 523,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0022-145100",
+  "duration_s": 179.93185555555556,
+  "raw_tracks": 739,
+  "stitched_tracks": 469,
+  "kinds": {
+   "car": 7,
+   "van": 75,
+   "motorcycle": 385,
+   "bus": 2
+  },
+  "median_track_s": 4.300000000000001,
+  "noise_sd_m": 0.169,
+  "noise_by_distance": {
+   "10": 0.045,
+   "20": 0.057,
+   "30": 0.095,
+   "40": 0.199,
+   "50": 0.391,
+   "60": 0.342,
+   "70": 0.266
+  },
+  "off_layout_share": 0.4051172707889126,
+  "demand_tracks": 469,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0023-145400",
+  "duration_s": 179.93235555555555,
+  "raw_tracks": 716,
+  "stitched_tracks": 484,
+  "kinds": {
+   "car": 11,
+   "motorcycle": 425,
+   "van": 48
+  },
+  "median_track_s": 3.6999999999999886,
+  "noise_sd_m": 0.152,
+  "noise_by_distance": {
+   "10": 0.042,
+   "20": 0.069,
+   "30": 0.107,
+   "40": 0.163,
+   "50": 0.313,
+   "60": 0.366,
+   "70": 0.297
+  },
+  "off_layout_share": 0.3925619834710744,
+  "demand_tracks": 484,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0024-145700",
+  "duration_s": 56.31163333333333,
+  "raw_tracks": 208,
+  "stitched_tracks": 143,
+  "kinds": {
+   "car": 5,
+   "motorcycle": 122,
+   "van": 16
+  },
+  "median_track_s": 4.199999999999996,
+  "noise_sd_m": 0.154,
+  "noise_by_distance": {
+   "10": 0.052,
+   "20": 0.059,
+   "30": 0.107,
+   "40": 0.135,
+   "50": 0.348,
+   "60": 0.359,
+   "70": 0.234
+  },
+  "off_layout_share": 0.4195804195804196,
+  "demand_tracks": 143,
+  "split": "train"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0025-145835",
+  "duration_s": 180.9381888888889,
+  "raw_tracks": 855,
+  "stitched_tracks": 535,
+  "kinds": {
+   "van": 74,
+   "motorcycle": 452,
+   "car": 9
+  },
+  "median_track_s": 4.100000000000001,
+  "noise_sd_m": 0.144,
+  "noise_by_distance": {
+   "10": 0.056,
+   "20": 0.082,
+   "30": 0.132,
+   "40": 0.164,
+   "50": 0.353,
+   "60": 0.436,
+   "70": 0.378
+  },
+  "off_layout_share": 0.3794392523364486,
+  "demand_tracks": 535,
+  "split": "val"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0026-150135",
+  "duration_s": 179.93212222222223,
+  "raw_tracks": 832,
+  "stitched_tracks": 489,
+  "kinds": {
+   "motorcycle": 440,
+   "van": 38,
+   "car": 11
+  },
+  "median_track_s": 4.299999999999997,
+  "noise_sd_m": 0.124,
+  "noise_by_distance": {
+   "10": 0.057,
+   "20": 0.088,
+   "30": 0.114,
+   "40": 0.119,
+   "50": 0.361,
+   "60": 0.349,
+   "70": 0.458
+  },
+  "off_layout_share": 0.38445807770961143,
+  "demand_tracks": 489,
+  "split": "val"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0027-150435",
+  "duration_s": 179.93212222222223,
+  "raw_tracks": 758,
+  "stitched_tracks": 455,
+  "kinds": {
+   "motorcycle": 415,
+   "car": 7,
+   "van": 33
+  },
+  "median_track_s": 4.099999999999994,
+  "noise_sd_m": 0.102,
+  "noise_by_distance": {
+   "10": 0.05,
+   "20": 0.08,
+   "30": 0.114,
+   "40": 0.093,
+   "50": 0.313,
+   "60": 0.33,
+   "70": 0.402
+  },
+  "off_layout_share": 0.34505494505494505,
+  "demand_tracks": 455,
+  "split": "val"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0028-150735",
+  "duration_s": 179.93144444444445,
+  "raw_tracks": 818,
+  "stitched_tracks": 506,
+  "kinds": {
+   "motorcycle": 439,
+   "van": 52,
+   "car": 14,
+   "bus": 1
+  },
+  "median_track_s": 4.099999999999994,
+  "noise_sd_m": 0.12,
+  "noise_by_distance": {
+   "10": 0.053,
+   "20": 0.075,
+   "30": 0.116,
+   "40": 0.097,
+   "50": 0.408,
+   "60": 0.373,
+   "70": 0.36
+  },
+  "off_layout_share": 0.3557312252964427,
+  "demand_tracks": 506,
+  "split": "val"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0029-151035",
+  "duration_s": 179.9315777777778,
+  "raw_tracks": 820,
+  "stitched_tracks": 484,
+  "kinds": {
+   "motorcycle": 445,
+   "van": 34,
+   "car": 5
+  },
+  "median_track_s": 4.29999999999999,
+  "noise_sd_m": 0.143,
+  "noise_by_distance": {
+   "10": 0.047,
+   "20": 0.066,
+   "30": 0.113,
+   "40": 0.176,
+   "50": 0.345,
+   "60": 0.359,
+   "70": 0.372
+  },
+  "off_layout_share": 0.3367768595041322,
+  "demand_tracks": 484,
+  "split": "val"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0030-151335",
+  "duration_s": 179.9318,
+  "raw_tracks": 857,
+  "stitched_tracks": 529,
+  "kinds": {
+   "motorcycle": 489,
+   "van": 29,
+   "car": 11
+  },
+  "median_track_s": 3.8999999999999915,
+  "noise_sd_m": 0.134,
+  "noise_by_distance": {
+   "10": 0.057,
+   "20": 0.077,
+   "30": 0.125,
+   "40": 0.105,
+   "50": 0.361,
+   "60": 0.409,
+   "70": 0.391
+  },
+  "off_layout_share": 0.3761814744801512,
+  "demand_tracks": 529,
+  "split": "val"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0031-151635",
+  "duration_s": 179.96481111111112,
+  "raw_tracks": 777,
+  "stitched_tracks": 492,
+  "kinds": {
+   "car": 15,
+   "motorcycle": 434,
+   "van": 42,
+   "bus": 1
+  },
+  "median_track_s": 4.100000000000005,
+  "noise_sd_m": 0.12,
+  "noise_by_distance": {
+   "10": 0.047,
+   "20": 0.076,
+   "30": 0.132,
+   "40": 0.102,
+   "50": 0.389,
+   "60": 0.289,
+   "70": 0.362
+  },
+  "off_layout_share": 0.3252032520325203,
+  "demand_tracks": 492,
+  "split": "val"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0032-151935",
+  "duration_s": 179.93152222222224,
+  "raw_tracks": 815,
+  "stitched_tracks": 493,
+  "kinds": {
+   "motorcycle": 453,
+   "car": 15,
+   "van": 25
+  },
+  "median_track_s": 4.699999999999989,
+  "noise_sd_m": 0.14,
+  "noise_by_distance": {
+   "10": 0.04,
+   "20": 0.064,
+   "30": 0.138,
+   "40": 0.119,
+   "50": 0.315,
+   "60": 0.295,
+   "70": 0.38
+  },
+  "off_layout_share": 0.36105476673427994,
+  "demand_tracks": 493,
+  "split": "val"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0033-152235",
+  "duration_s": 179.93185555555556,
+  "raw_tracks": 826,
+  "stitched_tracks": 529,
+  "kinds": {
+   "motorcycle": 469,
+   "car": 15,
+   "van": 44,
+   "bus": 1
+  },
+  "median_track_s": 4.5,
+  "noise_sd_m": 0.14,
+  "noise_by_distance": {
+   "10": 0.047,
+   "20": 0.065,
+   "30": 0.13,
+   "40": 0.121,
+   "50": 0.393,
+   "60": 0.329,
+   "70": 0.458
+  },
+  "off_layout_share": 0.32325141776937616,
+  "demand_tracks": 529,
+  "split": "test"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0034-152535",
+  "duration_s": 179.93216666666666,
+  "raw_tracks": 853,
+  "stitched_tracks": 524,
+  "kinds": {
+   "motorcycle": 469,
+   "car": 20,
+   "van": 35
+  },
+  "median_track_s": 4.700000000000003,
+  "noise_sd_m": 0.138,
+  "noise_by_distance": {
+   "10": 0.047,
+   "20": 0.072,
+   "30": 0.146,
+   "40": 0.108,
+   "50": 0.413,
+   "60": 0.346,
+   "70": 0.374
+  },
+  "off_layout_share": 0.32633587786259544,
+  "demand_tracks": 524,
+  "split": "test"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0035-152835",
+  "duration_s": 179.93225555555554,
+  "raw_tracks": 946,
+  "stitched_tracks": 545,
+  "kinds": {
+   "motorcycle": 466,
+   "van": 62,
+   "bus": 1,
+   "car": 16
+  },
+  "median_track_s": 4.599999999999994,
+  "noise_sd_m": 0.132,
+  "noise_by_distance": {
+   "10": 0.061,
+   "20": 0.077,
+   "30": 0.138,
+   "40": 0.115,
+   "50": 0.456,
+   "60": 0.373,
+   "70": 0.289
+  },
+  "off_layout_share": 0.3706422018348624,
+  "demand_tracks": 545,
+  "split": "test"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0036-153135",
+  "duration_s": 179.9320111111111,
+  "raw_tracks": 742,
+  "stitched_tracks": 466,
+  "kinds": {
+   "car": 8,
+   "van": 69,
+   "motorcycle": 389
+  },
+  "median_track_s": 4.79999999999999,
+  "noise_sd_m": 0.123,
+  "noise_by_distance": {
+   "10": 0.048,
+   "20": 0.086,
+   "30": 0.111,
+   "40": 0.173,
+   "50": 0.283,
+   "60": 0.398,
+   "70": 0.325
+  },
+  "off_layout_share": 0.3669527896995708,
+  "demand_tracks": 466,
+  "split": "test"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0037-153435",
+  "duration_s": 179.93183333333334,
+  "raw_tracks": 868,
+  "stitched_tracks": 565,
+  "kinds": {
+   "motorcycle": 499,
+   "car": 13,
+   "van": 51,
+   "bus": 2
+  },
+  "median_track_s": 4.0,
+  "noise_sd_m": 0.158,
+  "noise_by_distance": {
+   "10": 0.046,
+   "20": 0.118,
+   "30": 0.128,
+   "40": 0.279,
+   "50": 0.406,
+   "60": 0.376,
+   "70": 0.334
+  },
+  "off_layout_share": 0.40530973451327434,
+  "demand_tracks": 565,
+  "split": "test"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0038-153735",
+  "duration_s": 179.93127777777778,
+  "raw_tracks": 951,
+  "stitched_tracks": 651,
+  "kinds": {
+   "motorcycle": 587,
+   "car": 19,
+   "van": 45
+  },
+  "median_track_s": 3.6999999999999993,
+  "noise_sd_m": 0.156,
+  "noise_by_distance": {
+   "10": 0.053,
+   "20": 0.102,
+   "30": 0.12,
+   "40": 0.2,
+   "50": 0.451,
+   "60": 0.317,
+   "70": 0.401
+  },
+  "off_layout_share": 0.42089093701996927,
+  "demand_tracks": 651,
+  "split": "test"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0039-154035",
+  "duration_s": 179.93195555555556,
+  "raw_tracks": 972,
+  "stitched_tracks": 594,
+  "kinds": {
+   "van": 45,
+   "motorcycle": 535,
+   "car": 14
+  },
+  "median_track_s": 4.300000000000011,
+  "noise_sd_m": 0.139,
+  "noise_by_distance": {
+   "10": 0.056,
+   "20": 0.111,
+   "30": 0.155,
+   "40": 0.158,
+   "50": 0.346,
+   "60": 0.404,
+   "70": 0.396
+  },
+  "off_layout_share": 0.3956228956228956,
+  "demand_tracks": 594,
+  "split": "test"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0040-154335",
+  "duration_s": 180.93146666666667,
+  "raw_tracks": 990,
+  "stitched_tracks": 611,
+  "kinds": {
+   "motorcycle": 561,
+   "car": 10,
+   "van": 40
+  },
+  "median_track_s": 4.300000000000001,
+  "noise_sd_m": 0.129,
+  "noise_by_distance": {
+   "10": 0.057,
+   "20": 0.109,
+   "30": 0.135,
+   "40": 0.154,
+   "50": 0.31,
+   "60": 0.527,
+   "70": 0.412
+  },
+  "off_layout_share": 0.3502454991816694,
+  "demand_tracks": 611,
+  "split": "test"
+ },
+ {
+  "clip": "ngoclam-20261117-seg-0041-154635",
+  "duration_s": 146.27793333333335,
+  "raw_tracks": 832,
+  "stitched_tracks": 542,
+  "kinds": {
+   "car": 24,
+   "motorcycle": 472,
+   "van": 41,
+   "bus": 5
+  },
+  "median_track_s": 4.200000000000003,
+  "noise_sd_m": 0.138,
+  "noise_by_distance": {
+   "10": 0.055,
+   "20": 0.092,
+   "30": 0.141,
+   "40": 0.167,
+   "50": 0.439,
+   "60": 0.443,
+   "70": 0.468
+  },
+  "off_layout_share": 0.3948339483394834,
+  "demand_tracks": 542,
+  "split": "test"
+ }
+]

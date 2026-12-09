@@ -250,20 +250,3 @@ def load_matched(path, network, *, stitch_fragments=True):
     match_routes(tracks, network)
     meta["unmatched"] = sum(tr.route < 0 for tr in tracks)
     return tracks, meta
-
-
-def from_result(result):
-    """Tracks straight from a simulation Result (no file round trip)."""
-    from ..output import C
-    tracks = []
-    meta_by_uid = {v["uid"]: v for v in result.vehicles}
-    for uid, rows in result.tracks().items():
-        meta = meta_by_uid[uid]
-        heading = rows[:, [C["hx"], C["hy"]]]
-        vel = heading * rows[:, C["v"]][:, None]
-        tr = Track(uid, meta["kind"], np.round(rows[:, C["t"]], 3), rows[:, [C["x"], C["y"]]], vel, source_ids=[uid])
-        tr.route, tr.candidates = meta["route"], (meta["route"],)
-        tr.s, tr.d = rows[:, C["s"]], rows[:, C["d"]]
-        tracks.append(tr)
-    return tracks, {"duration_s": result.end_t, "simulated": True}
-

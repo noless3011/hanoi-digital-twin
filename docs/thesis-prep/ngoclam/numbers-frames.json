@@ -1,0 +1,12 @@
+{
+ "clip": "ngoclam-20261117-seg-0034-152535",
+ "seed": 11,
+ "counts": {
+  "100.0": {
+   "Video": 12,
+   "Lựa chọn, ban đầu": 23,
+   "Lựa chọn, hiệu chỉnh": 11,
+   "Mạng nơ-ron": 11
+  }
+ }
+}

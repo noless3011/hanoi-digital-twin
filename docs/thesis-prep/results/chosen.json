@@ -1,0 +1,5 @@
+{
+ "fit": "fit-s2",
+ "clone": "clone-s1",
+ "rule": "lowest objective on the val clips, seeds 31-33"
+}

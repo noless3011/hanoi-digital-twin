@@ -1,0 +1,367 @@
+{
+ "start_file": "D:\\ProgrammingProjects\\AI\\digital-twin\\twin\\fitcore.json",
+ "names": [
+  "v0",
+  "v0_seen",
+  "a",
+  "b",
+  "T",
+  "s0",
+  "clat",
+  "w_pos",
+  "tau",
+  "w_risk"
+ ],
+ "weights": {
+  "crash": 0.5,
+  "jam": 1.0
+ },
+ "seeds": {
+  "cma": 2,
+  "search": [
+   1,
+   2
+  ],
+  "rotate": true,
+  "select": [
+   21,
+   22
+  ],
+  "check": [
+   11,
+   12,
+   13
+  ]
+ },
+ "fit_clips": [
+  "ngoclam-20261117-seg-0001-134800",
+  "ngoclam-20261117-seg-0002-135100",
+  "ngoclam-20261117-seg-0003-135400",
+  "ngoclam-20261117-seg-0004-135700",
+  "ngoclam-20261117-seg-0005-140000",
+  "ngoclam-20261117-seg-0006-140300",
+  "ngoclam-20261117-seg-0007-140600",
+  "ngoclam-20261117-seg-0008-140900",
+  "ngoclam-20261117-seg-0009-141200",
+  "ngoclam-20261117-seg-0010-141500",
+  "ngoclam-20261117-seg-0011-141800",
+  "ngoclam-20261117-seg-0012-142100",
+  "ngoclam-20261117-seg-0013-142400",
+  "ngoclam-20261117-seg-0014-142700",
+  "ngoclam-20261117-seg-0015-143000",
+  "ngoclam-20261117-seg-0016-143300",
+  "ngoclam-20261117-seg-0017-143600",
+  "ngoclam-20261117-seg-0018-143900",
+  "ngoclam-20261117-seg-0019-144200",
+  "ngoclam-20261117-seg-0020-144500",
+  "ngoclam-20261117-seg-0021-144800",
+  "ngoclam-20261117-seg-0022-145100",
+  "ngoclam-20261117-seg-0023-145400",
+  "ngoclam-20261117-seg-0024-145700"
+ ],
+ "holdout_clips": [
+  "ngoclam-20261117-seg-0025-145835",
+  "ngoclam-20261117-seg-0026-150135",
+  "ngoclam-20261117-seg-0027-150435",
+  "ngoclam-20261117-seg-0028-150735",
+  "ngoclam-20261117-seg-0029-151035",
+  "ngoclam-20261117-seg-0030-151335",
+  "ngoclam-20261117-seg-0031-151635",
+  "ngoclam-20261117-seg-0032-151935"
+ ],
+ "before": {
+  "fit": {
+   "objective": 0.2394,
+   "score": 0.1972,
+   "parts": {
+    "crossings": 0.2019,
+    "headways": 0.2903,
+    "motion": 0.254,
+    "occupancy_map": 0.1358,
+    "occupancy_time": 0.2333,
+    "spacing": 0.1168
+   },
+   "crash_share": 0.033,
+   "waiting_share": 0.0257,
+   "exited_share": 0.9319
+  },
+  "holdout": {
+   "objective": 0.2541,
+   "score": 0.2087,
+   "parts": {
+    "crossings": 0.2251,
+    "headways": 0.3251,
+    "motion": 0.2555,
+    "occupancy_map": 0.1366,
+    "occupancy_time": 0.2371,
+    "spacing": 0.1392
+   },
+   "crash_share": 0.0343,
+   "waiting_share": 0.0283,
+   "exited_share": 0.9315
+  }
+ },
+ "selection": {
+  "search_values": {
+   "gen19": 0.2,
+   "gen20": 0.1996,
+   "gen21": 0.2015,
+   "gen22": 0.202,
+   "gen23": 0.2012,
+   "gen24": 0.1991
+  },
+  "select_objective": {
+   "start": 0.2379,
+   "mean": 0.1995,
+   "gen19": 0.2015,
+   "gen20": 0.1996,
+   "gen21": 0.1997,
+   "gen22": 0.2026,
+   "gen23": 0.2004,
+   "gen24": 0.1991
+  },
+  "taken": "gen24"
+ },
+ "history": [
+  {
+   "generation": 0,
+   "best": 0.2017,
+   "median": 0.2393
+  },
+  {
+   "generation": 1,
+   "best": 0.2041,
+   "median": 0.2192
+  },
+  {
+   "generation": 2,
+   "best": 0.2071,
+   "median": 0.2153
+  },
+  {
+   "generation": 3,
+   "best": 0.2078,
+   "median": 0.2172
+  },
+  {
+   "generation": 4,
+   "best": 0.206,
+   "median": 0.2205
+  },
+  {
+   "generation": 5,
+   "best": 0.2018,
+   "median": 0.2175
+  },
+  {
+   "generation": 6,
+   "best": 0.1977,
+   "median": 0.2096
+  },
+  {
+   "generation": 7,
+   "best": 0.2027,
+   "median": 0.2199
+  },
+  {
+   "generation": 8,
+   "best": 0.2038,
+   "median": 0.2126
+  },
+  {
+   "generation": 9,
+   "best": 0.1972,
+   "median": 0.2128
+  },
+  {
+   "generation": 10,
+   "best": 0.202,
+   "median": 0.2073
+  },
+  {
+   "generation": 11,
+   "best": 0.2016,
+   "median": 0.2086
+  },
+  {
+   "generation": 12,
+   "best": 0.2015,
+   "median": 0.2053
+  },
+  {
+   "generation": 13,
+   "best": 0.2018,
+   "median": 0.2079
+  },
+  {
+   "generation": 14,
+   "best": 0.2004,
+   "median": 0.2067
+  },
+  {
+   "generation": 15,
+   "best": 0.2004,
+   "median": 0.2048
+  },
+  {
+   "generation": 16,
+   "best": 0.2001,
+   "median": 0.2028
+  },
+  {
+   "generation": 17,
+   "best": 0.1999,
+   "median": 0.2038
+  },
+  {
+   "generation": 18,
+   "best": 0.2008,
+   "median": 0.2032
+  },
+  {
+   "generation": 19,
+   "best": 0.2,
+   "median": 0.2038
+  },
+  {
+   "generation": 20,
+   "best": 0.1996,
+   "median": 0.2031
+  },
+  {
+   "generation": 21,
+   "best": 0.2015,
+   "median": 0.2054
+  },
+  {
+   "generation": 22,
+   "best": 0.202,
+   "median": 0.2049
+  },
+  {
+   "generation": 23,
+   "best": 0.2012,
+   "median": 0.203
+  },
+  {
+   "generation": 24,
+   "best": 0.1991,
+   "median": 0.204
+  }
+ ],
+ "after": {
+  "fit": {
+   "objective": 0.2009,
+   "score": 0.1619,
+   "parts": {
+    "crossings": 0.1938,
+    "headways": 0.259,
+    "motion": 0.2309,
+    "occupancy_map": 0.0938,
+    "occupancy_time": 0.1895,
+    "spacing": 0.069
+   },
+   "crash_share": 0.0476,
+   "waiting_share": 0.0151,
+   "exited_share": 0.9477
+  },
+  "holdout": {
+   "objective": 0.1946,
+   "score": 0.1524,
+   "parts": {
+    "crossings": 0.1899,
+    "headways": 0.246,
+    "motion": 0.2116,
+    "occupancy_map": 0.0813,
+    "occupancy_time": 0.1772,
+    "spacing": 0.0737
+   },
+   "crash_share": 0.0549,
+   "waiting_share": 0.0148,
+   "exited_share": 0.9421
+  }
+ },
+ "parameters": {
+  "v0": {
+   "start": 10.9919,
+   "fitted": 7.9013,
+   "bounds": [
+    3.0,
+    14.0
+   ]
+  },
+  "v0_seen": {
+   "start": 1.0954,
+   "fitted": 0.9443,
+   "bounds": [
+    0.7,
+    1.6
+   ]
+  },
+  "a": {
+   "start": 3.9563,
+   "fitted": 1.5288,
+   "bounds": [
+    0.5,
+    4.0
+   ]
+  },
+  "b": {
+   "start": 4.1828,
+   "fitted": 3.318,
+   "bounds": [
+    1.0,
+    5.0
+   ]
+  },
+  "T": {
+   "start": 1.1412,
+   "fitted": 0.2706,
+   "bounds": [
+    0.1,
+    2.5
+   ]
+  },
+  "s0": {
+   "start": 2.4113,
+   "fitted": 1.3234,
+   "bounds": [
+    0.2,
+    3.0
+   ]
+  },
+  "clat": {
+   "start": 0.6701,
+   "fitted": 0.509,
+   "bounds": [
+    0.05,
+    1.5
+   ]
+  },
+  "w_pos": {
+   "start": 0.0142,
+   "fitted": 0.0157,
+   "bounds": [
+    0.005,
+    2.0
+   ]
+  },
+  "tau": {
+   "start": 0.8107,
+   "fitted": 1.3185,
+   "bounds": [
+    0.8,
+    3.5
+   ]
+  },
+  "w_risk": {
+   "start": 2.9652,
+   "fitted": 0.6364,
+   "bounds": [
+    0.3,
+    30.0
+   ]
+  }
+ },
+ "wall_s": 2115.6
+}

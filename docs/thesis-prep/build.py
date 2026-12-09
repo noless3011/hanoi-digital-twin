@@ -26,6 +26,7 @@ from matplotlib import font_manager  # noqa: E402
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RUNS = ROOT / "runs" / "twin"
+FIGS = ROOT / "media" / "figures"
 sys.path.insert(0, str(ROOT))
 
 # ------------------------------------------------------------------ style (dataviz reference palette)
@@ -359,11 +360,11 @@ def fig_contact_timeline(lang):
 def copy_existing(lang):
     """Figures already made by other tools (English labels only)."""
     out = HERE / "figures" / lang
-    for src, name in ((RUNS / "sensitivity-figures/choice-score.png", "sensitivity-choice-score.png"),
-                      (RUNS / "sensitivity-figures/priority-score.png", "sensitivity-priority-score.png"),
-                      (RUNS / "sensitivity-figures/choice-parts.png", "sensitivity-choice-parts.png"),
-                      (RUNS / "sensitivity-figures/choice-plane.png", "sensitivity-choice-plane.png"),
-                      (RUNS / "average-speed.png", "average-speed.png")):
+    for src, name in ((FIGS / "sensitivity/choice-score.png", "sensitivity-choice-score.png"),
+                      (FIGS / "sensitivity/priority-score.png", "sensitivity-priority-score.png"),
+                      (FIGS / "sensitivity/choice-parts.png", "sensitivity-choice-parts.png"),
+                      (FIGS / "sensitivity/choice-plane.png", "sensitivity-choice-plane.png"),
+                      (FIGS / "average-speed.png", "average-speed.png")):
         if src.exists():
             shutil.copyfile(src, out / name)
 

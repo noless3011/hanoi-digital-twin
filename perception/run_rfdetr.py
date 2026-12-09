@@ -294,7 +294,7 @@ def run(args):
         if writer is not None:
             writer.release()
         if window_created:
-            cv2.destroyWindow(WINDOW)
+            cv2.destroyAllWindows()  # destroyWindow raises if the user already closed it with X
         if last_image is not None and summary["frames"]:
             latest = run_dir / "latest.jpg"
             if cv2.imwrite(str(latest), last_image):

@@ -1,0 +1,19 @@
+# build output and tool caches
+build/
+build-debug/
+.cache/
+__cmake_systeminformation/
+
+# training / run outputs (large, regenerated). Run configs and scripts are kept.
+*.mp4
+*.bin
+train_log.csv
+trained.txt
+runs/*/plots/
+
+# local UI state
+imgui.ini
+
+# logs
+*.log
+!params/*.policy.bin

@@ -1,0 +1,405 @@
+street D:\ProgrammingProjects\AI\digital-twin\twin\street.json (19 lanes); 24 training clips, 8 evaluation clips; output D:\ProgrammingProjects\AI\digital-twin\runs\thesis\clones\clone-s2
+recording the video teacher ...
+  teacher    car         844 driven | exit  84% crash 13.0% (at fault  7.9%) off  3.4% timeout  0.0% | distance to the real vehicle 0.43 m
+  teacher    motorcycle 5375 driven | exit  81% crash 13.4% (at fault  9.7%) off  5.7% timeout  0.0% | distance to the real vehicle 0.22 m
+  teacher    bus           5 driven | exit  60% crash 40.0% (at fault 40.0%) off  0.0% timeout  0.0% | distance to the real vehicle 0.66 m
+  teacher    all        distance 0.25 m, failures 14.9% (at fault, off road, timed out), 83 never got in -> 1.743
+saved D:\ProgrammingProjects\AI\digital-twin\runs\thesis\clones\clone-s2\demos.bin (9 s)
+  car: 39566 samples in 808 trajectories
+  motorcycle: 195830 samples in 5067 trajectories
+  bus: 231 samples in 4 trajectories
+car: network 158-64-64-2
+car: 728 trajectories to learn from, 80 held out; held-out error at the start 0.2518
+car epoch  1: train 0.1384  held-out 0.0461 (R2 accel 0.798, steering 0.826) *  0.1s
+car epoch  2: train 0.0384  held-out 0.0340 (R2 accel 0.835, steering 0.908) *  0.1s
+car epoch  3: train 0.0328  held-out 0.0294 (R2 accel 0.859, steering 0.916) *  0.1s
+car epoch  4: train 0.0307  held-out 0.0288 (R2 accel 0.865, steering 0.911) *  0.1s
+car epoch  5: train 0.0296  held-out 0.0273 (R2 accel 0.868, steering 0.924) *  0.1s
+car epoch  6: train 0.0288  held-out 0.0276 (R2 accel 0.866, steering 0.925)  0.1s
+car epoch  7: train 0.0283  held-out 0.0264 (R2 accel 0.873, steering 0.927) *  0.1s
+car epoch  8: train 0.0279  held-out 0.0276 (R2 accel 0.872, steering 0.911)  0.1s
+car epoch  9: train 0.0276  held-out 0.0258 (R2 accel 0.876, steering 0.927) *  0.1s
+car epoch 10: train 0.0273  held-out 0.0259 (R2 accel 0.874, steering 0.928)  0.1s
+car epoch 11: train 0.0268  held-out 0.0259 (R2 accel 0.875, steering 0.927)  0.1s
+car epoch 12: train 0.0268  held-out 0.0261 (R2 accel 0.875, steering 0.923)  0.1s
+car epoch 13: train 0.0267  held-out 0.0251 (R2 accel 0.880, steering 0.929) *  0.1s
+car epoch 14: train 0.0264  held-out 0.0249 (R2 accel 0.881, steering 0.929) *  0.1s
+car epoch 15: train 0.0261  held-out 0.0248 (R2 accel 0.881, steering 0.930) *  0.1s
+car epoch 16: train 0.0257  held-out 0.0245 (R2 accel 0.882, steering 0.931) *  0.1s
+car epoch 17: train 0.0256  held-out 0.0250 (R2 accel 0.881, steering 0.926)  0.1s
+car epoch 18: train 0.0257  held-out 0.0242 (R2 accel 0.884, steering 0.931) *  0.1s
+car epoch 19: train 0.0254  held-out 0.0261 (R2 accel 0.874, steering 0.928)  0.1s
+car epoch 20: train 0.0256  held-out 0.0250 (R2 accel 0.880, steering 0.928)  0.1s
+car epoch 21: train 0.0254  held-out 0.0250 (R2 accel 0.880, steering 0.930)  0.1s
+car epoch 22: train 0.0250  held-out 0.0246 (R2 accel 0.882, steering 0.929)  0.1s
+car epoch 23: train 0.0251  held-out 0.0241 (R2 accel 0.885, steering 0.930) *  0.1s
+car epoch 24: train 0.0246  held-out 0.0239 (R2 accel 0.886, steering 0.930) *  0.1s
+car epoch 25: train 0.0244  held-out 0.0241 (R2 accel 0.885, steering 0.930)  0.1s
+car epoch 26: train 0.0243  held-out 0.0238 (R2 accel 0.887, steering 0.928) *  0.1s
+car epoch 27: train 0.0242  held-out 0.0238 (R2 accel 0.887, steering 0.929) *  0.1s
+car epoch 28: train 0.0240  held-out 0.0234 (R2 accel 0.889, steering 0.931) *  0.1s
+car epoch 29: train 0.0239  held-out 0.0241 (R2 accel 0.885, steering 0.930)  0.1s
+car epoch 30: train 0.0239  held-out 0.0238 (R2 accel 0.887, steering 0.929)  0.1s
+car: kept epoch 28, held-out error 0.0234 (R2 accel 0.889, steering 0.931)
+motorcycle: network 158-64-64-2
+motorcycle: 4561 trajectories to learn from, 506 held out; held-out error at the start 0.1491
+motorcycle epoch  1: train 0.0254  held-out 0.0131 (R2 accel 0.904, steering 0.924) *  0.3s
+motorcycle epoch  2: train 0.0119  held-out 0.0122 (R2 accel 0.911, steering 0.926) *  0.3s
+motorcycle epoch  3: train 0.0112  held-out 0.0118 (R2 accel 0.913, steering 0.932) *  0.3s
+motorcycle epoch  4: train 0.0109  held-out 0.0117 (R2 accel 0.914, steering 0.932) *  0.3s
+motorcycle epoch  5: train 0.0107  held-out 0.0117 (R2 accel 0.914, steering 0.933) *  0.3s
+motorcycle epoch  6: train 0.0105  held-out 0.0112 (R2 accel 0.918, steering 0.934) *  0.3s
+motorcycle epoch  7: train 0.0103  held-out 0.0113 (R2 accel 0.917, steering 0.934)  0.3s
+motorcycle epoch  8: train 0.0103  held-out 0.0113 (R2 accel 0.919, steering 0.929)  0.3s
+motorcycle epoch  9: train 0.0102  held-out 0.0113 (R2 accel 0.917, steering 0.935)  0.3s
+motorcycle epoch 10: train 0.0100  held-out 0.0113 (R2 accel 0.917, steering 0.934)  0.3s
+motorcycle epoch 11: train 0.0099  held-out 0.0117 (R2 accel 0.913, steering 0.935)  0.3s
+motorcycle: no better held-out error for 5 epochs, stopping
+motorcycle: kept epoch 6, held-out error 0.0112 (R2 accel 0.918, steering 0.934)
+bus: too few video trajectories (4), uses the motorcycle network
+  clone r0   car         274 driven | exit  43% crash 38.0% (at fault 27.0%) off 19.0% timeout  0.0% | distance to the real vehicle 3.66 m
+  clone r0   motorcycle 2195 driven | exit  34% crash 26.8% (at fault 21.8%) off 38.5% timeout  0.4% | distance to the real vehicle 2.33 m
+  clone r0   bus           1 driven | exit 100% crash  0.0% (at fault  0.0%) off  0.0% timeout  0.0% | distance to the real vehicle 0.69 m
+  clone r0   all        distance 2.53 m, failures 59.0% (at fault, off road, timed out), 17 never got in -> 8.430
+DAgger round 1: the clone drives (teacher on 50% of the steps), the video teacher labels ...
+  mixed      car         845 driven | exit  86% crash 12.1% (at fault  7.2%) off  1.8% timeout  0.0% | distance to the real vehicle 0.56 m
+  mixed      motorcycle 5376 driven | exit  81% crash 13.8% (at fault  9.9%) off  5.5% timeout  0.0% | distance to the real vehicle 0.30 m
+  mixed      bus           5 driven | exit  60% crash 40.0% (at fault 40.0%) off  0.0% timeout  0.0% | distance to the real vehicle 1.28 m
+  mixed      all        distance 0.35 m, failures 14.6% (at fault, off road, timed out), 81 never got in -> 1.807
+car: 1487 trajectories to learn from, 165 held out; held-out error at the start 0.0522
+car epoch  1: train 0.0568  held-out 0.0520 (R2 accel 0.789, steering 0.859) *  0.1s
+car epoch  2: train 0.0560  held-out 0.0517 (R2 accel 0.791, steering 0.859) *  0.1s
+car epoch  3: train 0.0554  held-out 0.0526 (R2 accel 0.787, steering 0.857)  0.1s
+car epoch  4: train 0.0548  held-out 0.0515 (R2 accel 0.792, steering 0.859) *  0.1s
+car epoch  5: train 0.0543  held-out 0.0519 (R2 accel 0.789, steering 0.860)  0.1s
+car epoch  6: train 0.0540  held-out 0.0512 (R2 accel 0.792, steering 0.861) *  0.1s
+car epoch  7: train 0.0537  held-out 0.0530 (R2 accel 0.784, steering 0.859)  0.1s
+car epoch  8: train 0.0534  held-out 0.0514 (R2 accel 0.793, steering 0.859)  0.1s
+car epoch  9: train 0.0530  held-out 0.0515 (R2 accel 0.792, steering 0.859)  0.1s
+car epoch 10: train 0.0528  held-out 0.0535 (R2 accel 0.781, steering 0.860)  0.1s
+car epoch 11: train 0.0526  held-out 0.0511 (R2 accel 0.793, steering 0.860) *  0.1s
+car epoch 12: train 0.0520  held-out 0.0514 (R2 accel 0.791, steering 0.862)  0.1s
+car epoch 13: train 0.0517  held-out 0.0514 (R2 accel 0.794, steering 0.856)  0.1s
+car epoch 14: train 0.0517  held-out 0.0507 (R2 accel 0.795, steering 0.861) *  0.1s
+car epoch 15: train 0.0511  held-out 0.0509 (R2 accel 0.794, steering 0.861)  0.1s
+car epoch 16: train 0.0509  held-out 0.0514 (R2 accel 0.792, steering 0.859)  0.1s
+car epoch 17: train 0.0507  held-out 0.0508 (R2 accel 0.796, steering 0.859)  0.1s
+car epoch 18: train 0.0502  held-out 0.0508 (R2 accel 0.795, steering 0.860)  0.1s
+car epoch 19: train 0.0499  held-out 0.0507 (R2 accel 0.795, steering 0.862) *  0.1s
+car epoch 20: train 0.0498  held-out 0.0515 (R2 accel 0.792, steering 0.860)  0.1s
+car epoch 21: train 0.0495  held-out 0.0515 (R2 accel 0.791, steering 0.861)  0.1s
+car epoch 22: train 0.0494  held-out 0.0511 (R2 accel 0.794, steering 0.859)  0.1s
+car epoch 23: train 0.0493  held-out 0.0530 (R2 accel 0.786, steering 0.855)  0.1s
+car epoch 24: train 0.0490  held-out 0.0525 (R2 accel 0.787, steering 0.859)  0.1s
+car: no better held-out error for 5 epochs, stopping
+car: kept epoch 19, held-out error 0.0507 (R2 accel 0.795, steering 0.862)
+motorcycle: 9384 trajectories to learn from, 1042 held out; held-out error at the start 0.0276
+motorcycle epoch  1: train 0.0287  held-out 0.0266 (R2 accel 0.810, steering 0.852) *  0.7s
+motorcycle epoch  2: train 0.0282  held-out 0.0272 (R2 accel 0.804, steering 0.854)  0.7s
+motorcycle epoch  3: train 0.0277  held-out 0.0258 (R2 accel 0.815, steering 0.858) *  0.7s
+motorcycle epoch  4: train 0.0273  held-out 0.0258 (R2 accel 0.816, steering 0.858) *  0.7s
+motorcycle epoch  5: train 0.0270  held-out 0.0256 (R2 accel 0.817, steering 0.858) *  0.7s
+motorcycle epoch  6: train 0.0268  held-out 0.0280 (R2 accel 0.797, steering 0.855)  0.7s
+motorcycle epoch  7: train 0.0266  held-out 0.0253 (R2 accel 0.821, steering 0.855) *  0.7s
+motorcycle epoch  8: train 0.0263  held-out 0.0252 (R2 accel 0.820, steering 0.860) *  0.7s
+motorcycle epoch  9: train 0.0261  held-out 0.0251 (R2 accel 0.821, steering 0.860) *  0.7s
+motorcycle epoch 10: train 0.0259  held-out 0.0248 (R2 accel 0.823, steering 0.860) *  0.7s
+motorcycle epoch 11: train 0.0258  held-out 0.0264 (R2 accel 0.809, steering 0.861)  0.7s
+motorcycle epoch 12: train 0.0257  held-out 0.0248 (R2 accel 0.823, steering 0.860) *  0.7s
+motorcycle epoch 13: train 0.0255  held-out 0.0248 (R2 accel 0.823, steering 0.859)  0.7s
+motorcycle epoch 14: train 0.0254  held-out 0.0249 (R2 accel 0.823, steering 0.860)  0.7s
+motorcycle epoch 15: train 0.0252  held-out 0.0250 (R2 accel 0.822, steering 0.858)  0.7s
+motorcycle epoch 16: train 0.0252  held-out 0.0261 (R2 accel 0.813, steering 0.858)  0.7s
+motorcycle epoch 17: train 0.0250  held-out 0.0258 (R2 accel 0.816, steering 0.856)  0.7s
+motorcycle: no better held-out error for 5 epochs, stopping
+motorcycle: kept epoch 12, held-out error 0.0248 (R2 accel 0.823, steering 0.860)
+  clone r1   car         273 driven | exit  53% crash 41.0% (at fault 36.3%) off  5.9% timeout  0.0% | distance to the real vehicle 3.14 m
+  clone r1   motorcycle 2189 driven | exit  48% crash 32.7% (at fault 25.4%) off 18.2% timeout  1.1% | distance to the real vehicle 3.32 m
+  clone r1   bus           1 driven | exit 100% crash  0.0% (at fault  0.0%) off  0.0% timeout  0.0% | distance to the real vehicle 1.45 m
+  clone r1   all        distance 3.30 m, failures 44.5% (at fault, off road, timed out), 24 never got in -> 7.748
+DAgger round 2: the clone drives (teacher on 20% of the steps), the video teacher labels ...
+  mixed      car         849 driven | exit  82% crash 16.0% (at fault 11.7%) off  1.8% timeout  0.0% | distance to the real vehicle 0.97 m
+  mixed      motorcycle 5381 driven | exit  80% crash 13.7% (at fault 10.4%) off  6.6% timeout  0.0% | distance to the real vehicle 0.74 m
+  mixed      bus           5 driven | exit  40% crash 60.0% (at fault 40.0%) off  0.0% timeout  0.0% | distance to the real vehicle 2.34 m
+  mixed      all        distance 0.78 m, failures 16.5% (at fault, off road, timed out), 72 never got in -> 2.432
+car: 2250 trajectories to learn from, 250 held out; held-out error at the start 0.0977
+car epoch  1: train 0.1084  held-out 0.0954 (R2 accel 0.634, steering 0.756) *  0.2s
+car epoch  2: train 0.1068  held-out 0.0991 (R2 accel 0.617, steering 0.756)  0.2s
+car epoch  3: train 0.1059  held-out 0.0951 (R2 accel 0.635, steering 0.757) *  0.2s
+car epoch  4: train 0.1053  held-out 0.0958 (R2 accel 0.632, steering 0.758)  0.2s
+car epoch  5: train 0.1047  held-out 0.0962 (R2 accel 0.630, steering 0.758)  0.2s
+car epoch  6: train 0.1037  held-out 0.0955 (R2 accel 0.632, steering 0.761)  0.2s
+car epoch  7: train 0.1030  held-out 0.0956 (R2 accel 0.633, steering 0.757)  0.2s
+car epoch  8: train 0.1024  held-out 0.0953 (R2 accel 0.633, steering 0.761)  0.2s
+car: no better held-out error for 5 epochs, stopping
+car: kept epoch 3, held-out error 0.0951 (R2 accel 0.635, steering 0.757)
+motorcycle: 14211 trajectories to learn from, 1579 held out; held-out error at the start 0.0652
+motorcycle epoch  1: train 0.0638  held-out 0.0636 (R2 accel 0.611, steering 0.718) *  1.0s
+motorcycle epoch  2: train 0.0630  held-out 0.0617 (R2 accel 0.624, steering 0.720) *  1.0s
+motorcycle epoch  3: train 0.0624  held-out 0.0616 (R2 accel 0.624, steering 0.721) *  0.9s
+motorcycle epoch  4: train 0.0619  held-out 0.0615 (R2 accel 0.625, steering 0.719) *  1.0s
+motorcycle epoch  5: train 0.0613  held-out 0.0619 (R2 accel 0.622, steering 0.720)  1.0s
+motorcycle epoch  6: train 0.0609  held-out 0.0614 (R2 accel 0.627, steering 0.719) *  1.1s
+motorcycle epoch  7: train 0.0605  held-out 0.0623 (R2 accel 0.619, steering 0.721)  1.0s
+motorcycle epoch  8: train 0.0602  held-out 0.0624 (R2 accel 0.618, steering 0.723)  0.9s
+motorcycle epoch  9: train 0.0598  held-out 0.0610 (R2 accel 0.628, steering 0.722) *  0.9s
+motorcycle epoch 10: train 0.0595  held-out 0.0609 (R2 accel 0.629, steering 0.723) *  0.9s
+motorcycle epoch 11: train 0.0592  held-out 0.0615 (R2 accel 0.625, steering 0.721)  0.9s
+motorcycle epoch 12: train 0.0589  held-out 0.0611 (R2 accel 0.628, steering 0.721)  1.0s
+motorcycle epoch 13: train 0.0587  held-out 0.0610 (R2 accel 0.628, steering 0.724)  0.9s
+motorcycle epoch 14: train 0.0584  held-out 0.0615 (R2 accel 0.625, steering 0.722)  0.9s
+motorcycle epoch 15: train 0.0581  held-out 0.0615 (R2 accel 0.627, steering 0.717)  1.0s
+motorcycle: no better held-out error for 5 epochs, stopping
+motorcycle: kept epoch 10, held-out error 0.0609 (R2 accel 0.629, steering 0.723)
+bus: 13 trajectories to learn from, 1 held out; held-out error at the start 2.7963
+bus epoch  1: train 0.4479  held-out 2.3781 (R2 accel -603.121, steering 0.138) *  0.0s
+bus epoch  2: train 0.3360  held-out 2.0181 (R2 accel -489.993, steering 0.164) *  0.0s
+bus epoch  3: train 0.2718  held-out 1.7198 (R2 accel -400.059, steering 0.204) *  0.0s
+bus epoch  4: train 0.2228  held-out 1.4738 (R2 accel -328.222, steering 0.249) *  0.0s
+bus epoch  5: train 0.1909  held-out 1.2695 (R2 accel -268.968, steering 0.287) *  0.0s
+bus epoch  6: train 0.1746  held-out 1.1071 (R2 accel -221.924, steering 0.318) *  0.0s
+bus epoch  7: train 0.1649  held-out 0.9906 (R2 accel -188.233, steering 0.341) *  0.0s
+bus epoch  8: train 0.1577  held-out 0.9124 (R2 accel -166.141, steering 0.358) *  0.0s
+bus epoch  9: train 0.1533  held-out 0.8643 (R2 accel -153.625, steering 0.374) *  0.0s
+bus epoch 10: train 0.1491  held-out 0.8389 (R2 accel -148.507, steering 0.390) *  0.0s
+bus epoch 11: train 0.1442  held-out 0.8266 (R2 accel -147.540, steering 0.405) *  0.0s
+bus epoch 12: train 0.1394  held-out 0.8185 (R2 accel -147.287, steering 0.416) *  0.0s
+bus epoch 13: train 0.1343  held-out 0.8199 (R2 accel -149.279, steering 0.424)  0.0s
+bus epoch 14: train 0.1293  held-out 0.8305 (R2 accel -154.142, steering 0.430)  0.0s
+bus epoch 15: train 0.1247  held-out 0.8426 (R2 accel -159.903, steering 0.439)  0.0s
+bus epoch 16: train 0.1214  held-out 0.8565 (R2 accel -166.350, steering 0.448)  0.0s
+bus epoch 17: train 0.1188  held-out 0.8670 (R2 accel -171.089, steering 0.454)  0.0s
+bus: no better held-out error for 5 epochs, stopping
+bus: kept epoch 12, held-out error 0.8185 (R2 accel -147.287, steering 0.416)
+  clone r2   car         272 driven | exit  71% crash 26.1% (at fault 18.4%) off  1.5% timeout  1.8% | distance to the real vehicle 3.93 m
+  clone r2   motorcycle 2188 driven | exit  72% crash 21.0% (at fault 15.4%) off  6.9% timeout  0.4% | distance to the real vehicle 2.52 m
+  clone r2   bus           1 driven | exit 100% crash  0.0% (at fault  0.0%) off  0.0% timeout  0.0% | distance to the real vehicle 0.27 m
+  clone r2   all        distance 2.72 m, failures 22.6% (at fault, off road, timed out), 26 never got in -> 4.976
+DAgger round 3: the clone drives (teacher on 0% of the steps), the video teacher labels ...
+  mixed      car         852 driven | exit  74% crash 20.0% (at fault 12.3%) off  5.2% timeout  1.1% | distance to the real vehicle 3.31 m
+  mixed      motorcycle 5374 driven | exit  77% crash 16.9% (at fault 12.7%) off  6.0% timeout  0.3% | distance to the real vehicle 2.12 m
+  mixed      bus           5 driven | exit  20% crash 80.0% (at fault 40.0%) off  0.0% timeout  0.0% | distance to the real vehicle 1.45 m
+  mixed      all        distance 2.32 m, failures 19.0% (at fault, off road, timed out), 76 never got in -> 4.222
+car: 3015 trajectories to learn from, 334 held out; held-out error at the start 0.2897
+car epoch  1: train 0.2577  held-out 0.2628 (R2 accel 0.325, steering 0.415) *  0.2s
+car epoch  2: train 0.2474  held-out 0.2615 (R2 accel 0.330, steering 0.414) *  0.3s
+car epoch  3: train 0.2393  held-out 0.2605 (R2 accel 0.341, steering 0.394) *  0.3s
+car epoch  4: train 0.2343  held-out 0.2579 (R2 accel 0.339, steering 0.422) *  0.2s
+car epoch  5: train 0.2290  held-out 0.2614 (R2 accel 0.328, steering 0.419)  0.3s
+car epoch  6: train 0.2249  held-out 0.2561 (R2 accel 0.342, steering 0.430) *  0.2s
+car epoch  7: train 0.2206  held-out 0.2626 (R2 accel 0.328, steering 0.408)  0.3s
+car epoch  8: train 0.2175  held-out 0.2524 (R2 accel 0.352, steering 0.435) *  0.2s
+car epoch  9: train 0.2140  held-out 0.2687 (R2 accel 0.297, steering 0.431)  0.2s
+car epoch 10: train 0.2116  held-out 0.2531 (R2 accel 0.346, steering 0.445)  0.3s
+car epoch 11: train 0.2081  held-out 0.2520 (R2 accel 0.349, steering 0.448) *  0.3s
+car epoch 12: train 0.2057  held-out 0.2564 (R2 accel 0.337, steering 0.439)  0.3s
+car epoch 13: train 0.2032  held-out 0.2518 (R2 accel 0.345, steering 0.458) *  0.3s
+car epoch 14: train 0.2018  held-out 0.2538 (R2 accel 0.342, steering 0.448)  0.3s
+car epoch 15: train 0.1991  held-out 0.2600 (R2 accel 0.319, steering 0.453)  0.2s
+car epoch 16: train 0.1969  held-out 0.2632 (R2 accel 0.305, steering 0.459)  0.2s
+car epoch 17: train 0.1953  held-out 0.2533 (R2 accel 0.342, steering 0.453)  0.3s
+car epoch 18: train 0.1933  held-out 0.2577 (R2 accel 0.327, steering 0.451)  0.3s
+car: no better held-out error for 5 epochs, stopping
+car: kept epoch 13, held-out error 0.2518 (R2 accel 0.345, steering 0.458)
+motorcycle: 19032 trajectories to learn from, 2114 held out; held-out error at the start 0.1872
+motorcycle epoch  1: train 0.1624  held-out 0.1722 (R2 accel 0.320, steering 0.329) *  1.3s
+motorcycle epoch  2: train 0.1568  held-out 0.1724 (R2 accel 0.318, steering 0.331)  1.3s
+motorcycle epoch  3: train 0.1538  held-out 0.1697 (R2 accel 0.332, steering 0.330) *  1.3s
+motorcycle epoch  4: train 0.1516  held-out 0.1683 (R2 accel 0.333, steering 0.352) *  1.3s
+motorcycle epoch  5: train 0.1498  held-out 0.1675 (R2 accel 0.339, steering 0.345) *  1.3s
+motorcycle epoch  6: train 0.1482  held-out 0.1670 (R2 accel 0.339, steering 0.356) *  1.3s
+motorcycle epoch  7: train 0.1469  held-out 0.1698 (R2 accel 0.323, steering 0.363)  1.3s
+motorcycle epoch  8: train 0.1459  held-out 0.1651 (R2 accel 0.343, steering 0.376) *  1.3s
+motorcycle epoch  9: train 0.1447  held-out 0.1654 (R2 accel 0.340, steering 0.381)  1.3s
+motorcycle epoch 10: train 0.1440  held-out 0.1653 (R2 accel 0.343, steering 0.376)  1.3s
+motorcycle epoch 11: train 0.1432  held-out 0.1652 (R2 accel 0.341, steering 0.384)  1.3s
+motorcycle epoch 12: train 0.1424  held-out 0.1664 (R2 accel 0.335, steering 0.383)  1.4s
+motorcycle epoch 13: train 0.1418  held-out 0.1641 (R2 accel 0.341, steering 0.404) *  1.6s
+motorcycle epoch 14: train 0.1412  held-out 0.1638 (R2 accel 0.345, steering 0.395) *  1.4s
+motorcycle epoch 15: train 0.1405  held-out 0.1633 (R2 accel 0.346, steering 0.402) *  1.4s
+motorcycle epoch 16: train 0.1400  held-out 0.1640 (R2 accel 0.342, steering 0.404)  1.2s
+motorcycle epoch 17: train 0.1396  held-out 0.1638 (R2 accel 0.342, steering 0.407)  1.2s
+motorcycle epoch 18: train 0.1390  held-out 0.1635 (R2 accel 0.346, steering 0.398)  1.2s
+motorcycle epoch 19: train 0.1385  held-out 0.1644 (R2 accel 0.341, steering 0.402)  1.3s
+motorcycle epoch 20: train 0.1382  held-out 0.1630 (R2 accel 0.344, steering 0.416) *  1.3s
+motorcycle epoch 21: train 0.1378  held-out 0.1634 (R2 accel 0.343, steering 0.409)  1.3s
+motorcycle epoch 22: train 0.1373  held-out 0.1648 (R2 accel 0.337, steering 0.409)  1.2s
+motorcycle epoch 23: train 0.1370  held-out 0.1630 (R2 accel 0.343, steering 0.418) *  1.2s
+motorcycle epoch 24: train 0.1367  held-out 0.1626 (R2 accel 0.346, steering 0.415) *  1.2s
+motorcycle epoch 25: train 0.1363  held-out 0.1637 (R2 accel 0.342, steering 0.410)  1.2s
+motorcycle epoch 26: train 0.1359  held-out 0.1624 (R2 accel 0.346, steering 0.420) *  1.2s
+motorcycle epoch 27: train 0.1356  held-out 0.1620 (R2 accel 0.349, steering 0.415) *  1.2s
+motorcycle epoch 28: train 0.1354  held-out 0.1658 (R2 accel 0.334, steering 0.403)  1.2s
+motorcycle epoch 29: train 0.1350  held-out 0.1634 (R2 accel 0.342, steering 0.415)  1.2s
+motorcycle epoch 30: train 0.1348  held-out 0.1638 (R2 accel 0.344, steering 0.399)  1.2s
+motorcycle: kept epoch 27, held-out error 0.1620 (R2 accel 0.349, steering 0.415)
+bus: 18 trajectories to learn from, 1 held out; held-out error at the start 0.8185
+bus epoch  1: train 0.2167  held-out 0.8998 (R2 accel -172.860, steering 0.411)  0.0s
+bus epoch  2: train 0.2051  held-out 0.9061 (R2 accel -175.582, steering 0.414)  0.0s
+bus epoch  3: train 0.1929  held-out 0.8918 (R2 accel -173.460, steering 0.426)  0.0s
+bus epoch  4: train 0.1835  held-out 0.9049 (R2 accel -180.029, steering 0.437)  0.0s
+bus epoch  5: train 0.1734  held-out 0.9219 (R2 accel -186.999, steering 0.444)  0.0s
+bus: no better held-out error for 5 epochs, stopping
+bus: kept epoch 0, held-out error 0.8185 (R2 accel -147.287, steering 0.416)
+  clone r3   car         272 driven | exit  80% crash 18.4% (at fault 14.7%) off  1.8% timeout  0.0% | distance to the real vehicle 3.82 m
+  clone r3   motorcycle 2178 driven | exit  77% crash 19.2% (at fault 13.4%) off  3.3% timeout  0.1% | distance to the real vehicle 2.64 m
+  clone r3   bus           1 driven | exit 100% crash  0.0% (at fault  0.0%) off  0.0% timeout  0.0% | distance to the real vehicle 0.27 m
+  clone r3   all        distance 2.79 m, failures 16.8% (at fault, off road, timed out), 36 never got in -> 4.472
+DAgger round 4: the clone drives (teacher on 0% of the steps), the video teacher labels ...
+  mixed      car         848 driven | exit  79% crash 17.5% (at fault 11.8%) off  2.6% timeout  0.5% | distance to the real vehicle 2.76 m
+  mixed      motorcycle 5364 driven | exit  82% crash 15.4% (at fault 11.3%) off  2.3% timeout  0.1% | distance to the real vehicle 2.09 m
+  mixed      bus           5 driven | exit  60% crash 40.0% (at fault 40.0%) off  0.0% timeout  0.0% | distance to the real vehicle 2.85 m
+  mixed      all        distance 2.19 m, failures 13.8% (at fault, off road, timed out), 90 never got in -> 3.572
+car: 3777 trajectories to learn from, 419 held out; held-out error at the start 0.3334
+car epoch  1: train 0.2775  held-out 0.3216 (R2 accel 0.259, steering 0.374) *  0.3s
+car epoch  2: train 0.2687  held-out 0.3206 (R2 accel 0.260, steering 0.379) *  0.3s
+car epoch  3: train 0.2631  held-out 0.3311 (R2 accel 0.232, steering 0.368)  0.3s
+car epoch  4: train 0.2593  held-out 0.3309 (R2 accel 0.229, steering 0.377)  0.3s
+car epoch  5: train 0.2559  held-out 0.3209 (R2 accel 0.264, steering 0.365)  0.3s
+car epoch  6: train 0.2525  held-out 0.3223 (R2 accel 0.256, steering 0.376)  0.3s
+car epoch  7: train 0.2496  held-out 0.3195 (R2 accel 0.262, steering 0.382) *  0.4s
+car epoch  8: train 0.2468  held-out 0.3198 (R2 accel 0.263, steering 0.377)  0.4s
+car epoch  9: train 0.2444  held-out 0.3200 (R2 accel 0.264, steering 0.373)  0.3s
+car epoch 10: train 0.2420  held-out 0.3196 (R2 accel 0.264, steering 0.376)  0.3s
+car epoch 11: train 0.2403  held-out 0.3227 (R2 accel 0.257, steering 0.369)  0.3s
+car epoch 12: train 0.2383  held-out 0.3209 (R2 accel 0.259, steering 0.378)  0.3s
+car: no better held-out error for 5 epochs, stopping
+car: kept epoch 7, held-out error 0.3195 (R2 accel 0.262, steering 0.382)
+motorcycle: 23843 trajectories to learn from, 2649 held out; held-out error at the start 0.2331
+motorcycle epoch  1: train 0.2028  held-out 0.2219 (R2 accel 0.226, steering 0.340) *  1.7s
+motorcycle epoch  2: train 0.1998  held-out 0.2207 (R2 accel 0.233, steering 0.333) *  1.8s
+motorcycle epoch  3: train 0.1982  held-out 0.2212 (R2 accel 0.230, steering 0.337)  1.7s
+motorcycle epoch  4: train 0.1968  held-out 0.2199 (R2 accel 0.236, steering 0.332) *  1.8s
+motorcycle epoch  5: train 0.1959  held-out 0.2199 (R2 accel 0.234, steering 0.339)  1.7s
+motorcycle epoch  6: train 0.1951  held-out 0.2199 (R2 accel 0.234, steering 0.340)  1.8s
+motorcycle epoch  7: train 0.1941  held-out 0.2186 (R2 accel 0.239, steering 0.344) *  1.8s
+motorcycle epoch  8: train 0.1935  held-out 0.2214 (R2 accel 0.229, steering 0.334)  1.7s
+motorcycle epoch  9: train 0.1929  held-out 0.2215 (R2 accel 0.230, steering 0.327)  1.7s
+motorcycle epoch 10: train 0.1921  held-out 0.2195 (R2 accel 0.238, steering 0.331)  1.8s
+motorcycle epoch 11: train 0.1916  held-out 0.2197 (R2 accel 0.238, steering 0.327)  1.8s
+motorcycle epoch 12: train 0.1910  held-out 0.2193 (R2 accel 0.238, steering 0.334)  1.7s
+motorcycle: no better held-out error for 5 epochs, stopping
+motorcycle: kept epoch 7, held-out error 0.2186 (R2 accel 0.239, steering 0.344)
+bus: 22 trajectories to learn from, 2 held out; held-out error at the start 0.5896
+bus epoch  1: train 0.4150  held-out 0.6451 (R2 accel -87.153, steering 0.427)  0.0s
+bus epoch  2: train 0.3897  held-out 0.6792 (R2 accel -95.551, steering 0.431)  0.0s
+bus epoch  3: train 0.3703  held-out 0.6701 (R2 accel -93.452, steering 0.431)  0.0s
+bus epoch  4: train 0.3493  held-out 0.6632 (R2 accel -91.644, steering 0.429)  0.0s
+bus epoch  5: train 0.3344  held-out 0.6731 (R2 accel -93.468, steering 0.425)  0.0s
+bus: no better held-out error for 5 epochs, stopping
+bus: kept epoch 0, held-out error 0.5896 (R2 accel -73.839, steering 0.424)
+  clone r4   car         273 driven | exit  78% crash 21.6% (at fault 13.2%) off  0.7% timeout  0.0% | distance to the real vehicle 3.66 m
+  clone r4   motorcycle 2185 driven | exit  80% crash 16.3% (at fault 12.4%) off  4.1% timeout  0.0% | distance to the real vehicle 2.22 m
+  clone r4   bus           1 driven | exit 100% crash  0.0% (at fault  0.0%) off  0.0% timeout  0.0% | distance to the real vehicle 0.46 m
+  clone r4   all        distance 2.42 m, failures 16.2% (at fault, off road, timed out), 28 never got in -> 4.035
+DAgger round 5: the clone drives (teacher on 0% of the steps), the video teacher labels ...
+  mixed      car         845 driven | exit  84% crash 15.5% (at fault  9.9%) off  0.7% timeout  0.0% | distance to the real vehicle 2.69 m
+  mixed      motorcycle 5370 driven | exit  80% crash 15.0% (at fault 11.4%) off  5.0% timeout  0.0% | distance to the real vehicle 1.78 m
+  mixed      bus           5 driven | exit  40% crash 60.0% (at fault  0.0%) off  0.0% timeout  0.0% | distance to the real vehicle 2.93 m
+  mixed      all        distance 1.93 m, failures 15.6% (at fault, off road, timed out), 87 never got in -> 3.490
+car: 4536 trajectories to learn from, 504 held out; held-out error at the start 0.3644
+car epoch  1: train 0.2969  held-out 0.3615 (R2 accel 0.217, steering 0.312) *  0.4s
+car epoch  2: train 0.2921  held-out 0.3933 (R2 accel 0.124, steering 0.318)  0.4s
+car epoch  3: train 0.2891  held-out 0.3570 (R2 accel 0.231, steering 0.311) *  0.4s
+car epoch  4: train 0.2848  held-out 0.3592 (R2 accel 0.219, steering 0.325)  0.4s
+car epoch  5: train 0.2826  held-out 0.3525 (R2 accel 0.234, steering 0.336) *  0.4s
+car epoch  6: train 0.2794  held-out 0.3528 (R2 accel 0.235, steering 0.332)  0.4s
+car epoch  7: train 0.2769  held-out 0.3654 (R2 accel 0.196, steering 0.339)  0.4s
+car epoch  8: train 0.2745  held-out 0.3564 (R2 accel 0.219, steering 0.347)  0.4s
+car epoch  9: train 0.2726  held-out 0.3674 (R2 accel 0.189, steering 0.343)  0.4s
+car epoch 10: train 0.2696  held-out 0.3605 (R2 accel 0.210, steering 0.340)  0.4s
+car: no better held-out error for 5 epochs, stopping
+car: kept epoch 5, held-out error 0.3525 (R2 accel 0.234, steering 0.336)
+motorcycle: 28659 trajectories to learn from, 3184 held out; held-out error at the start 0.2489
+motorcycle epoch  1: train 0.2244  held-out 0.2445 (R2 accel 0.193, steering 0.299) *  2.1s
+motorcycle epoch  2: train 0.2228  held-out 0.2444 (R2 accel 0.193, steering 0.303) *  2.0s
+motorcycle epoch  3: train 0.2218  held-out 0.2451 (R2 accel 0.191, steering 0.299)  2.0s
+motorcycle epoch  4: train 0.2209  held-out 0.2452 (R2 accel 0.192, steering 0.295)  2.0s
+motorcycle epoch  5: train 0.2200  held-out 0.2445 (R2 accel 0.192, steering 0.306)  2.1s
+motorcycle epoch  6: train 0.2193  held-out 0.2481 (R2 accel 0.178, steering 0.304)  2.0s
+motorcycle epoch  7: train 0.2187  held-out 0.2425 (R2 accel 0.199, steering 0.309) *  2.1s
+motorcycle epoch  8: train 0.2180  held-out 0.2431 (R2 accel 0.196, steering 0.312)  2.1s
+motorcycle epoch  9: train 0.2175  held-out 0.2437 (R2 accel 0.194, steering 0.312)  2.1s
+motorcycle epoch 10: train 0.2168  held-out 0.2437 (R2 accel 0.194, steering 0.313)  2.1s
+motorcycle epoch 11: train 0.2164  held-out 0.2436 (R2 accel 0.197, steering 0.301)  2.0s
+motorcycle epoch 12: train 0.2159  held-out 0.2440 (R2 accel 0.194, steering 0.304)  2.0s
+motorcycle: no better held-out error for 5 epochs, stopping
+motorcycle: kept epoch 7, held-out error 0.2425 (R2 accel 0.199, steering 0.309)
+bus: 27 trajectories to learn from, 2 held out; held-out error at the start 0.5896
+bus epoch  1: train 0.4105  held-out 0.6398 (R2 accel -86.691, steering 0.434)  0.0s
+bus epoch  2: train 0.3806  held-out 0.6285 (R2 accel -84.405, steering 0.437)  0.0s
+bus epoch  3: train 0.3567  held-out 0.6530 (R2 accel -89.589, steering 0.432)  0.0s
+bus epoch  4: train 0.3343  held-out 0.6984 (R2 accel -99.471, steering 0.426)  0.0s
+bus epoch  5: train 0.3124  held-out 0.7022 (R2 accel -100.484, steering 0.427)  0.0s
+bus: no better held-out error for 5 epochs, stopping
+bus: kept epoch 0, held-out error 0.5896 (R2 accel -73.839, steering 0.424)
+  clone r5   car         272 driven | exit  85% crash 14.0% (at fault 10.3%) off  1.5% timeout  0.0% | distance to the real vehicle 3.77 m
+  clone r5   motorcycle 2191 driven | exit  83% crash 14.9% (at fault 11.4%) off  1.7% timeout  0.0% | distance to the real vehicle 2.28 m
+  clone r5   bus           1 driven | exit 100% crash  0.0% (at fault  0.0%) off  0.0% timeout  0.0% | distance to the real vehicle 0.46 m
+  clone r5   all        distance 2.48 m, failures 12.9% (at fault, off road, timed out), 23 never got in -> 3.772
+DAgger round 6: the clone drives (teacher on 0% of the steps), the video teacher labels ...
+  mixed      car         845 driven | exit  86% crash 12.1% (at fault  8.8%) off  1.8% timeout  0.0% | distance to the real vehicle 2.66 m
+  mixed      motorcycle 5368 driven | exit  84% crash 14.6% (at fault 10.7%) off  1.2% timeout  0.0% | distance to the real vehicle 1.75 m
+  mixed      bus           5 driven | exit  40% crash 60.0% (at fault 40.0%) off  0.0% timeout  0.0% | distance to the real vehicle 1.74 m
+  mixed      all        distance 1.89 m, failures 11.7% (at fault, off road, timed out), 89 never got in -> 3.059
+car: 5294 trajectories to learn from, 588 held out; held-out error at the start 0.3724
+car epoch  1: train 0.3069  held-out 0.3660 (R2 accel 0.228, steering 0.338) *  0.4s
+car epoch  2: train 0.3026  held-out 0.3804 (R2 accel 0.183, steering 0.352)  0.5s
+car epoch  3: train 0.2991  held-out 0.3651 (R2 accel 0.229, steering 0.341) *  0.5s
+car epoch  4: train 0.2962  held-out 0.3641 (R2 accel 0.224, steering 0.362) *  0.5s
+car epoch  5: train 0.2932  held-out 0.3656 (R2 accel 0.226, steering 0.346)  0.5s
+car epoch  6: train 0.2905  held-out 0.3653 (R2 accel 0.218, steering 0.371)  0.5s
+car epoch  7: train 0.2878  held-out 0.3568 (R2 accel 0.245, steering 0.361) *  0.4s
+car epoch  8: train 0.2858  held-out 0.3637 (R2 accel 0.225, steering 0.363)  0.5s
+car epoch  9: train 0.2835  held-out 0.3626 (R2 accel 0.225, steering 0.371)  0.5s
+car epoch 10: train 0.2815  held-out 0.3598 (R2 accel 0.232, steering 0.374)  0.5s
+car epoch 11: train 0.2793  held-out 0.3636 (R2 accel 0.223, steering 0.372)  0.5s
+car epoch 12: train 0.2772  held-out 0.3652 (R2 accel 0.220, steering 0.365)  0.5s
+car: no better held-out error for 5 epochs, stopping
+car: kept epoch 7, held-out error 0.3568 (R2 accel 0.245, steering 0.361)
+motorcycle: 33475 trajectories to learn from, 3719 held out; held-out error at the start 0.2611
+motorcycle epoch  1: train 0.2399  held-out 0.2613 (R2 accel 0.162, steering 0.291)  2.4s
+motorcycle epoch  2: train 0.2385  held-out 0.2582 (R2 accel 0.172, steering 0.303) *  2.5s
+motorcycle epoch  3: train 0.2378  held-out 0.2585 (R2 accel 0.172, steering 0.294)  2.4s
+motorcycle epoch  4: train 0.2370  held-out 0.2595 (R2 accel 0.167, steering 0.302)  2.4s
+motorcycle epoch  5: train 0.2364  held-out 0.2577 (R2 accel 0.173, steering 0.303) *  2.5s
+motorcycle epoch  6: train 0.2358  held-out 0.2598 (R2 accel 0.166, steering 0.302)  2.5s
+motorcycle epoch  7: train 0.2350  held-out 0.2580 (R2 accel 0.173, steering 0.300)  2.4s
+motorcycle epoch  8: train 0.2346  held-out 0.2572 (R2 accel 0.175, steering 0.307) *  2.4s
+motorcycle epoch  9: train 0.2340  held-out 0.2573 (R2 accel 0.175, steering 0.301)  2.4s
+motorcycle epoch 10: train 0.2335  held-out 0.2579 (R2 accel 0.174, steering 0.296)  2.4s
+motorcycle epoch 11: train 0.2330  held-out 0.2561 (R2 accel 0.178, steering 0.310) *  2.4s
+motorcycle epoch 12: train 0.2326  held-out 0.2558 (R2 accel 0.179, steering 0.310) *  2.8s
+motorcycle epoch 13: train 0.2322  held-out 0.2560 (R2 accel 0.179, steering 0.306)  2.6s
+motorcycle epoch 14: train 0.2318  held-out 0.2561 (R2 accel 0.176, steering 0.318)  2.2s
+motorcycle epoch 15: train 0.2313  held-out 0.2569 (R2 accel 0.175, steering 0.309)  2.1s
+motorcycle epoch 16: train 0.2311  held-out 0.2557 (R2 accel 0.179, steering 0.310) *  2.2s
+motorcycle epoch 17: train 0.2307  held-out 0.2562 (R2 accel 0.176, steering 0.316)  2.1s
+motorcycle epoch 18: train 0.2303  held-out 0.2570 (R2 accel 0.176, steering 0.303)  2.3s
+motorcycle epoch 19: train 0.2301  held-out 0.2550 (R2 accel 0.180, steering 0.321) *  2.2s
+motorcycle epoch 20: train 0.2298  held-out 0.2564 (R2 accel 0.177, steering 0.309)  2.3s
+motorcycle epoch 21: train 0.2294  held-out 0.2552 (R2 accel 0.181, steering 0.312)  2.2s
+motorcycle epoch 22: train 0.2292  held-out 0.2553 (R2 accel 0.180, steering 0.315)  2.4s
+motorcycle epoch 23: train 0.2289  held-out 0.2554 (R2 accel 0.182, steering 0.304)  2.2s
+motorcycle epoch 24: train 0.2286  held-out 0.2541 (R2 accel 0.185, steering 0.315) *  2.3s
+motorcycle epoch 25: train 0.2283  held-out 0.2544 (R2 accel 0.183, steering 0.316)  2.4s
+motorcycle epoch 26: train 0.2280  held-out 0.2538 (R2 accel 0.186, steering 0.315) *  2.4s
+motorcycle epoch 27: train 0.2278  held-out 0.2542 (R2 accel 0.186, steering 0.307)  2.4s
+motorcycle epoch 28: train 0.2275  held-out 0.2579 (R2 accel 0.171, steering 0.309)  2.3s
+motorcycle epoch 29: train 0.2272  held-out 0.2540 (R2 accel 0.186, steering 0.306)  2.1s
+motorcycle epoch 30: train 0.2270  held-out 0.2549 (R2 accel 0.182, steering 0.312)  2.3s
+motorcycle: kept epoch 26, held-out error 0.2538 (R2 accel 0.186, steering 0.315)
+bus: 31 trajectories to learn from, 3 held out; held-out error at the start 0.4633
+bus epoch  1: train 0.4162  held-out 0.4959 (R2 accel -57.159, steering 0.441)  0.0s
+bus epoch  2: train 0.3813  held-out 0.5359 (R2 accel -65.773, steering 0.448)  0.0s
+bus epoch  3: train 0.3553  held-out 0.5289 (R2 accel -64.197, steering 0.446)  0.0s
+bus epoch  4: train 0.3352  held-out 0.5580 (R2 accel -68.905, steering 0.430)  0.0s
+bus epoch  5: train 0.3135  held-out 0.5739 (R2 accel -71.454, steering 0.421)  0.0s
+bus: no better held-out error for 5 epochs, stopping
+bus: kept epoch 0, held-out error 0.4633 (R2 accel -49.192, steering 0.422)
+  clone r6   car         272 driven | exit  84% crash 14.7% (at fault 10.3%) off  1.1% timeout  0.0% | distance to the real vehicle 3.61 m
+  clone r6   motorcycle 2176 driven | exit  81% crash 17.4% (at fault 12.7%) off  1.5% timeout  0.0% | distance to the real vehicle 2.25 m
+  clone r6   bus           1 driven | exit 100% crash  0.0% (at fault  0.0%) off  0.0% timeout  0.0% | distance to the real vehicle 0.72 m
+  clone r6   all        distance 2.43 m, failures 13.9% (at fault, off road, timed out), 38 never got in -> 3.826
+saved D:\ProgrammingProjects\AI\digital-twin\runs\thesis\clones\clone-s2\policy.bin (round 5, distance + 10 x failures 3.772)
+watch it:  buildnrun.bat --run D:\ProgrammingProjects\AI\digital-twin\runs\thesis\clones\clone-s2

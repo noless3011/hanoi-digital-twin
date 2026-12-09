@@ -1,5 +1,5 @@
-"""Hanoi traffic digital twin: a light, deterministic 2D simulation core, measurement from video
-trajectories, and calibration. Unity only plays results back.
+"""Hanoi traffic digital twin, Python side: measurement from video and simulation trajectories
+(twin/measure). The simulator itself is the C++ program in twin/src (docs/twin.md).
 
 Parallel runs use one process per core, so numeric libraries are kept to one thread each.
 """
